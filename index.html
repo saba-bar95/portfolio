@@ -189,7 +189,6 @@
   }
 
   /* ── Home ── */
-  /* ── Reveal animations ── */
   @keyframes text-shimmer {
     0% {
       background-position: -200% center;
@@ -483,7 +482,6 @@
     text-shadow: 0 0 12px var(--chip-from, #c8f53b44);
   }
 
-  /* Per-group gradient tints */
   .skills-groups > div:nth-child(1) .skill-chip.hi {
     --chip-from: #c8f53b;
     --chip-to: #a8e63b;
@@ -993,8 +991,6 @@
   @media (max-width: 768px) {
     .nav-inner {
       padding: 20px 24px;
-    }
-    .nav-inner {
       flex-direction: column;
       gap: 12px;
       text-align: center;
@@ -1946,7 +1942,6 @@
   (function () {
     const canvas = document.getElementById("bg-canvas");
     const ctx = canvas.getContext("2d");
-
     let W, H;
     function resize() {
       W = canvas.width = window.innerWidth;
@@ -1954,7 +1949,6 @@
     }
     resize();
     window.addEventListener("resize", resize);
-
     const COUNT = 70,
       LINK = 130,
       REPEL = 90;
@@ -1970,14 +1964,12 @@
         lime: Math.random() > 0.45,
       };
     });
-
     let mx = -999,
       my = -999;
     document.addEventListener("mousemove", (e) => {
       mx = e.clientX;
       my = e.clientY;
     });
-
     function frame() {
       ctx.clearRect(0, 0, W, H);
       for (const p of particles) {
@@ -2075,33 +2067,24 @@
     cards.forEach((card) => observer.observe(card));
   })();
 
-  /* ── Section scroll (nav + data-scroll buttons) ── */
+  /* ── Section scroll ── */
   (function () {
-    const pf = document.querySelector(".pf");
-
     function scrollTo(id) {
       const target = document.getElementById(id);
       if (target) target.scrollIntoView({ behavior: "smooth" });
     }
-
-    // Nav links
     document.querySelectorAll(".nav-links a").forEach((a) => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        const id = a.getAttribute("href").slice(1);
-        scrollTo(id);
+        scrollTo(a.getAttribute("href").slice(1));
       });
     });
-
-    // data-scroll buttons (nav-cta, btn-primary)
     document.querySelectorAll("[data-scroll]").forEach((el) => {
       el.addEventListener("click", () => scrollTo(el.dataset.scroll));
     });
-
-    // Active nav link on scroll
     const sections = ["home", "about", "work", "contact"];
     const navLinks = document.querySelectorAll(".nav-links a");
-
+    const pf = document.querySelector(".pf");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -2115,7 +2098,6 @@
       },
       { root: pf, threshold: 0, rootMargin: "-50% 0px -50% 0px" },
     );
-
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -2125,25 +2107,21 @@
   /* ── Custom cursor + spotlight + click burst + magnetic ── */
   (function () {
     if (!window.matchMedia("(pointer: fine)").matches) return;
-
     const dot = document.getElementById("cursor-dot");
     const ring = document.getElementById("cursor-ring");
     const canvas = document.getElementById("spotlight");
     const ctx = canvas.getContext("2d");
-
     let mx = -999,
       my = -999,
       rx = -999,
       ry = -999,
       visible = false;
-
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
-
     function drawSpotlight() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (!visible) return;
@@ -2154,7 +2132,6 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
-
     document.addEventListener("mousemove", (e) => {
       mx = e.clientX;
       my = e.clientY;
@@ -2173,7 +2150,6 @@
       dot.style.opacity = "0";
       ring.style.opacity = "0";
     });
-
     function lerp(a, b, t) {
       return a + (b - a) * t;
     }
@@ -2186,7 +2162,6 @@
       requestAnimationFrame(tick);
     }
     tick();
-
     const interactives = document.querySelectorAll(
       "a, .nav-cta, .btn-primary, .btn-ghost, .proj-card, .skill-chip, .hero-badge, .contact-link, .contact-email",
     );
@@ -2200,14 +2175,12 @@
         ring.classList.remove("active");
       });
     });
-
     document.addEventListener("mousedown", () =>
       ring.classList.add("clicking"),
     );
     document.addEventListener("mouseup", () =>
       ring.classList.remove("clicking"),
     );
-
     document.addEventListener("click", (e) => {
       const burst = document.createElement("div");
       burst.className = "click-burst";
@@ -2228,13 +2201,11 @@
       document.body.appendChild(burst);
       setTimeout(() => burst.remove(), 800);
     });
-
     document.querySelectorAll(".btn-primary, .nav-cta").forEach((btn) => {
       btn.addEventListener("mousemove", (e) => {
         const r = btn.getBoundingClientRect();
         btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.28}px,${(e.clientY - (r.top + r.height / 2)) * 0.28}px)`;
       });
-
       btn.addEventListener("mouseleave", () => {
         btn.style.transform = "";
       });
