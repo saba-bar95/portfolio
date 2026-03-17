@@ -1,0 +1,2145 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap");
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ── Scroll container ── */
+  .pf {
+    font-family: "DM Sans", sans-serif;
+    background: #0a0a0a;
+    color: #f0ede8;
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: #c8f53b40 transparent;
+  }
+  body::-webkit-scrollbar {
+    width: 6px;
+  }
+  body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  body::-webkit-scrollbar-thumb {
+    background: #c8f53b40;
+    border-radius: 100px;
+  }
+  body::-webkit-scrollbar-thumb:hover {
+    background: #c8f53b80;
+  }
+
+  /* ── Fixed background layers ── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .accent-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .blob1 {
+    width: 400px;
+    height: 400px;
+    background: #c8f53b22;
+    top: -100px;
+    right: -80px;
+    animation: blob-drift 14s ease-in-out infinite;
+  }
+  .blob2 {
+    width: 300px;
+    height: 300px;
+    background: #3bf5c822;
+    bottom: 100px;
+    left: -60px;
+    animation: blob-drift 18s ease-in-out infinite reverse;
+  }
+  @keyframes blob-drift {
+    0%,
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    25% {
+      transform: translate(18px, -22px) scale(1.06);
+    }
+    50% {
+      transform: translate(-8px, 14px) scale(0.95);
+    }
+    75% {
+      transform: translate(24px, 8px) scale(1.03);
+    }
+  }
+
+  /* ── Fixed nav ── */
+  .nav {
+    border-bottom: 0.5px solid #ffffff18;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #0a0a0a99;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 40px;
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: "Syne", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .logo span {
+    color: #c8f53b;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: #ffffff88;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    position: relative;
+    padding: 8px 12px;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 12px;
+    width: 0;
+    height: 1px;
+    background: #c8f53b;
+    transition: width 0.25s;
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    width: calc(100% - 24px);
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #f0ede8;
+  }
+
+  .nav-cta {
+    font-size: 13px;
+    background: #c8f53b;
+    color: #0a0a0a;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* ── Full-height sections ── */
+  .section {
+    height: 100vh;
+    scroll-snap-align: start;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 40px 40px;
+    max-width: 1800px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .section-label {
+    font-size: 11px;
+    color: #ffffff40;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  /* ── Home ── */
+  /* ── Reveal animations ── */
+  @keyframes text-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { text-shadow: 0 0 8px #c8f53b40, 0 0 20px #c8f53b20; color: #c8f53b; }
+    50% { text-shadow: 0 0 16px #c8f53b80, 0 0 40px #c8f53b40; color: #d4ff50; }
+  }
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .nav {
+    animation: reveal-fade 0.8s ease both;
+  }
+  .hero-badge {
+    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+  .hero-actions {
+    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+  }
+  .scroll-arrow {
+    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0.5px solid #ffffff28;
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #ffffff88;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c8f53b;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.7);
+    }
+  }
+
+  #home h1 {
+    font-family: "Syne", sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    max-width: 600px;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #c8f53b 50%, #ffffff 60%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both, text-shimmer 6s ease-in-out 1.5s infinite;
+  }
+  #home h1 em {
+    font-style: italic;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+    -webkit-text-fill-color: #c8f53b;
+    animation: glow-pulse 3s ease-in-out 2s infinite;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: #ffffff70;
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .hero-sub {
+    max-width: 420px;
+    font-size: 14px;
+    color: #ffffff40;
+    line-height: 1.7;
+    margin-top: 24px;
+  }
+  .btn-primary {
+    background: #f0ede8;
+    color: #0a0a0a;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-ghost {
+    font-size: 14px;
+    color: #ffffff60;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .scroll-arrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 64px;
+    font-size: 11px;
+    color: #ffffff30;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .scroll-arrow svg {
+    animation: arrow-bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes arrow-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+
+  /* ── About ── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    justify-items: center;
+  }
+  #about h2 {
+    font-family: "Syne", sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+  }
+  #about h2 em {
+    font-style: italic;
+    color: #c8f53b;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+  }
+  .about-bio {
+    font-size: 15px;
+    color: #ffffff70;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .about-bio + .about-bio {
+    color: #ffffff50;
+    font-size: 14px;
+  }
+  .bio-link {
+    color: #c8f53b;
+    text-decoration: none;
+    border-bottom: 1px solid #c8f53b40;
+    transition: border-color 0.2s;
+  }
+  .bio-link:hover {
+    border-color: #c8f53b;
+  }
+  .bio-hl {
+    color: #c8f53b;
+  }
+  .bio-em {
+    font-style: italic;
+  }
+
+  .skills-col-label {
+    font-size: 11px;
+    color: #ffffff40;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .skills-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: max-content;
+    margin: auto;
+  }
+  .skill-group-title {
+    font-size: 11px;
+    color: #ffffff35;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .skill-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .skill-chip {
+    font-size: 12px;
+    color: #ffffff80;
+    border: 0.5px solid #ffffff20;
+    padding: 5px 14px;
+    border-radius: 100px;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .skill-chip.hi {
+    border: none;
+    background:
+      linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+      linear-gradient(
+          135deg,
+          var(--chip-from, #c8f53b),
+          var(--chip-to, #3bf5c8)
+        )
+        border-box;
+    border: 1px solid transparent;
+    color: #f0ede8;
+    text-shadow: 0 0 12px var(--chip-from, #c8f53b44);
+  }
+
+  /* Per-group gradient tints */
+  .skills-groups > div:nth-child(1) .skill-chip.hi {
+    --chip-from: #c8f53b;
+    --chip-to: #a8e63b;
+  }
+  .skills-groups > div:nth-child(2) .skill-chip.hi {
+    --chip-from: #f59b3b;
+    --chip-to: #f5d03b;
+  }
+  .skills-groups > div:nth-child(3) .skill-chip.hi {
+    --chip-from: #3bc8f5;
+    --chip-to: #3bf5c8;
+  }
+  .skills-groups > div:nth-child(4) .skill-chip.hi {
+    --chip-from: #c8f53b;
+    --chip-to: #3bf5c8;
+  }
+  .skills-groups > div:nth-child(5) .skill-chip.hi {
+    --chip-from: #a78bfa;
+    --chip-to: #818cf8;
+  }
+  .skills-groups > div:nth-child(6) .skill-chip.hi {
+    --chip-from: #f53b8c;
+    --chip-to: #f5713b;
+  }
+  .skills-groups > div:nth-child(7) .skill-chip.hi {
+    --chip-from: #3bf5a8;
+    --chip-to: #3bc8f5;
+  }
+
+  /* ── Work ── */
+  #work {
+    height: auto;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  .work-intro {
+    font-size: 13px;
+    color: #ffffff35;
+    margin-bottom: 24px;
+    font-style: italic;
+    letter-spacing: 0.2px;
+  }
+  #work .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    justify-items: center;
+  }
+  .proj-card {
+    border: 0.5px solid #ffffff14;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      border-color 0.3s,
+      transform 0.2s;
+    background: #111;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .proj-card.visible {
+    animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .proj-card:hover {
+    border-color: #ffffff30;
+    transform: translateY(-3px);
+  }
+  .proj-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .proj-thumb {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+  }
+  .proj-thumb.t1 {
+    background: linear-gradient(135deg, #0d1525, #162540);
+  }
+  .proj-thumb.t2 {
+    background: linear-gradient(135deg, #0d1f0d, #1a3a1a);
+  }
+  .proj-thumb.t3 {
+    background: linear-gradient(135deg, #1a100d, #2e1a0d);
+  }
+  .proj-thumb.t4 {
+    background: linear-gradient(135deg, #0d0d1f, #1a0d3a);
+  }
+  .proj-thumb.t5 {
+    background: linear-gradient(135deg, #1f1a0d, #3a300d);
+  }
+  .proj-thumb.t6 {
+    background: linear-gradient(135deg, #0d1a1f, #0d2a2e);
+  }
+  .proj-thumb.t7 {
+    background: linear-gradient(135deg, #1a0d1a, #2e0d2e);
+  }
+  .proj-thumb.t8 {
+    background: linear-gradient(135deg, #101a10, #1a2e1a);
+  }
+  .proj-thumb.t9 {
+    background: linear-gradient(135deg, #1a1a10, #2e2e10);
+  }
+  .proj-thumb.t10 {
+    background: linear-gradient(135deg, #0d1a1a, #0d2a25);
+  }
+
+  .proj-thumb img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .proj-card:hover .proj-thumb img {
+    transform: scale(1.04);
+  }
+
+  .proj-tags {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+  .proj-tag {
+    font-size: 9px;
+    letter-spacing: 0.4px;
+    background: #000000bb;
+    backdrop-filter: blur(4px);
+    color: #ffffff90;
+    padding: 3px 7px;
+    border-radius: 100px;
+  }
+  .proj-tag.hi {
+    background: #c8f53bcc;
+    color: #0a0a0a;
+  }
+  .proj-info {
+    padding: 14px 16px;
+  }
+  .proj-name {
+    font-family: "Syne", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .proj-desc {
+    font-size: 12px;
+    color: #ffffff50;
+    line-height: 1.5;
+  }
+  .proj-stack {
+    display: flex;
+    align-items: center;
+    padding: 0 16px 10px 16px;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .proj-stack span {
+    font-size: 10px;
+    background: #c8f53b18;
+    color: #c8f53b;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .proj-tech {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .proj-card {
+    position: relative;
+  }
+  .proj-github {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+    transition: color 0.25s;
+    width: max-content;
+    display: block;
+    padding: 0 10px;
+  }
+  .proj-github:hover {
+    color: #c8f53b;
+  }
+
+  /* ── Contact ── */
+  #contact {
+    align-items: center;
+    text-align: center;
+  }
+  #contact .section-label {
+    align-self: flex-start;
+  }
+  #contact h2 {
+    font-family: "Syne", sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+    max-width: 500px;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #c8f53b 50%, #ffffff 60%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shimmer 6s ease-in-out 1s infinite;
+  }
+  #contact h2 em {
+    font-style: italic;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+    -webkit-text-fill-color: #c8f53b;
+    animation: glow-pulse 3s ease-in-out 1.5s infinite;
+  }
+  .contact-sub {
+    font-size: 15px;
+    color: #ffffff55;
+    margin-bottom: 44px;
+    line-height: 1.7;
+  }
+  .contact-email {
+    display: inline-block;
+    font-family: "Syne", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #f0ede8;
+    text-decoration: none;
+    border-bottom: 1px solid #ffffff30;
+    padding-bottom: 4px;
+    margin-bottom: 44px;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .contact-email:hover {
+    color: #c8f53b;
+    border-color: #c8f53b;
+  }
+  .contact-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+  .contact-link {
+    font-size: 12px;
+    color: #ffffff40;
+    text-decoration: none;
+    border: 0.5px solid #ffffff18;
+    padding: 8px 20px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .contact-link:hover {
+    color: #f0ede8;
+    border-color: #ffffff40;
+  }
+  .contact-footer {
+    margin-top: 60px;
+    font-size: 11px;
+    color: #ffffff20;
+    letter-spacing: 1px;
+  }
+
+  /* ── Custom Cursor ── */
+  @media (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+  #cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #c8f53b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition:
+      width 0.2s,
+      height 0.2s,
+      opacity 0.2s;
+  }
+  #cursor-dot.active {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  #cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #c8f53b88;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9998;
+    transition:
+      width 0.25s,
+      height 0.25s,
+      border-color 0.25s,
+      background 0.25s;
+  }
+  #cursor-ring.active {
+    width: 54px;
+    height: 54px;
+    border-color: #c8f53b;
+    background: #c8f53b14;
+  }
+  #cursor-ring.clicking {
+    width: 28px;
+    height: 28px;
+    background: #c8f53b30;
+    border-color: #c8f53b;
+    transition:
+      width 0.08s,
+      height 0.08s,
+      background 0.08s;
+  }
+
+  /* ── Spotlight ── */
+  #spotlight {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* ── Click burst ── */
+  .click-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+  }
+  .c-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: c-ring-out 0.55s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+  }
+  .c-ring:nth-child(1) {
+    border: 1.5px solid #c8f53b;
+  }
+  .c-ring:nth-child(2) {
+    border: 1px solid #c8f53b55;
+    animation-delay: 0.07s;
+  }
+  @keyframes c-ring-out {
+    from {
+      width: 4px;
+      height: 4px;
+      opacity: 1;
+    }
+    to {
+      width: 72px;
+      height: 72px;
+      opacity: 0;
+    }
+  }
+  .c-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: #c8f53b;
+    border-radius: 50%;
+    animation: c-dot-out 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes c-dot-out {
+    0% {
+      transform: translate(-50%, -50%) rotate(var(--a)) translateY(0);
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) rotate(var(--a)) translateY(28px);
+      opacity: 0;
+    }
+  }
+
+  /* ── Responsive ── */
+  .about-toggle {
+    display: none;
+  }
+  @media (max-width: 1400px) {
+    #about .about-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+      position: relative;
+    }
+    #about .about-grid > div:nth-child(1),
+    #about .about-grid > div:nth-child(2) {
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+    }
+    #about .about-grid > div:nth-child(2) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+    }
+    #about .about-grid.show-skills > div:nth-child(1) {
+      opacity: 0;
+      transform: translateX(-30px);
+      pointer-events: none;
+    }
+    #about .about-grid.show-skills > div:nth-child(2) {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .about-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #ffffff60;
+      margin: 32px auto 0;
+      transition:
+        color 0.2s,
+        border-color 0.2s,
+        transform 0.3s ease;
+    }
+    .about-toggle:hover {
+      color: #c8f53b;
+      border-color: #c8f53b60;
+    }
+    .about-toggle.flipped {
+      transform: rotate(180deg);
+    }
+  }
+  @media (max-width: 768px) {
+    .nav-inner {
+      padding: 20px 24px;
+    }
+    .nav-inner {
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .nav-links {
+      gap: 20px;
+    }
+    .nav-cta {
+      display: none;
+    }
+    .logo {
+      font-size: 16px;
+    }
+    .section {
+      padding: 80px 24px 32px;
+    }
+    #home h1 {
+      font-size: 44px;
+      letter-spacing: -1.5px;
+    }
+    #about h2 {
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+    .about-bio {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .about-bio + .about-bio {
+      font-size: 12px;
+    }
+    #work .projects-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    #contact h2 {
+      font-size: 40px;
+    }
+  }
+  @media (max-width: 480px) {
+    .nav-inner {
+      padding: 16px 20px;
+    }
+    .logo {
+      font-size: 14px;
+    }
+    .nav-links {
+      gap: 16px;
+    }
+    .nav-links a {
+      font-size: 11px;
+    }
+    .section {
+      padding: 72px 20px 24px;
+    }
+    #about h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .about-bio {
+      font-size: 11px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .about-bio + .about-bio {
+      font-size: 10px;
+    }
+    #home h1 {
+      font-size: 36px;
+      letter-spacing: -1px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    #work .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    #contact h2 {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+    .contact-email {
+      font-size: 16px;
+    }
+    .blob1 {
+      width: 260px;
+      height: 260px;
+    }
+    .blob2 {
+      width: 200px;
+      height: 200px;
+    }
+  }
+</style>
+
+<div class="pf">
+  <canvas id="bg-canvas"></canvas>
+  <div class="noise"></div>
+  <div class="accent-blob blob1"></div>
+  <div class="accent-blob blob2"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">saba<span>.</span>barbakadze</div>
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#work">work</a>
+        <a href="#contact">contact</a>
+      </div>
+      <div class="nav-cta" data-scroll="contact">hire me</div>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="section">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      open to work · frontend developer
+    </div>
+    <h1>building<br />interfaces<br />people <em>love</em></h1>
+    <!-- <p class="hero-sub">
+      Passionate about building clean, performant, and user-focused web apps.
+    </p> -->
+    <div class="hero-actions">
+      <div class="btn-primary" data-scroll="work">view my work</div>
+      <div class="btn-ghost">download cv</div>
+    </div>
+    <div class="scroll-arrow" data-scroll="about">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path
+          d="M7 1v12M1 7l6 6 6-6"
+          stroke="#ffffff40"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      scroll
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="section-label">01 — about</div>
+    <div class="about-grid">
+      <div>
+        <h2>about<br /><em>me</em></h2>
+        <p class="about-bio">
+          <span class="bio-hl">Frontend developer</span> who picked up coding in
+          spring 2023. Passionate about building
+          <span class="bio-em">clean</span>,
+          <span class="bio-em">performant</span>, and
+          <span class="bio-em">user-focused</span> web apps. Built solid skills
+          in <span class="bio-hl">HTML</span>, <span class="bio-hl">CSS</span>,
+          <span class="bio-hl">JavaScript</span>, and
+          <span class="bio-hl">React</span> through hands-on projects at
+          <a
+            class="bio-link"
+            href="https://www.theodinproject.com/"
+            target="_blank"
+            rel="noopener"
+            >The Odin Project</a
+          >.
+        </p>
+
+        <p class="about-bio">
+          Proficient in modern tooling:
+          <span>
+            <a
+              class="bio-link"
+              href="https://vite.dev/"
+              target="_blank"
+              rel="noopener">
+              Vite
+            </a>
+          </span>
+          for fast builds,
+          <span>
+            <a
+              class="bio-link"
+              href="https://vercel.com/"
+              target="_blank"
+              rel="noopener">
+              Vercel
+            </a>
+          </span>
+          for deployments,
+          <span class="bio-hl"> Git/GitHub</span>
+          for control, and
+          <span>
+            <a
+              class="bio-link"
+              href="https://tailwindcss.com/"
+              target="_blank"
+              rel="noopener">
+              Tailwind CSS
+            </a> </span
+          >,
+          <span>
+            <a
+              class="bio-link"
+              href="https://sass-lang.com/"
+              target="_blank"
+              rel="noopener">
+              SCSS
+            </a>
+          </span>
+          ,
+          <span>
+            <a
+              class="bio-link"
+              href="https://styled-components.com/"
+              target="_blank"
+              rel="noopener">
+              styled-components
+            </a>
+          </span>
+          for styling. I leverage
+          <span>
+            <a
+              href="https://claude.com/product/claude-code"
+              class="bio-link"
+              target="_blank"
+              rel="noopener">
+              Claude Code
+            </a>
+          </span>
+          to accelerate learning, debug efficiently, and explore creative
+          solutions.
+        </p>
+        <p class="about-bio">
+          Since September 2024 I've been a frontend developer at the
+          <a
+            class="bio-link"
+            href="https://www.geostat.ge/ka"
+            target="_blank"
+            rel="noopener"
+            >National Statistics Office of Georgia</a
+          >, developing interactive statistical portals using
+
+          <span class="bio-hl"> React SPAs </span>
+          - fully bilingual in
+          <span class="bio-hl"> English </span>
+          and
+          <span class="bio-hl"> Georgian </span>. I apply advanced patterns like
+          <span class="bio-hl">
+            <a
+              class="bio-link"
+              href="https://reactrouter.com/"
+              target="_blank"
+              rel="noopener"
+              >React Router</a
+            ></span
+          >,
+          <span class="bio-hl">
+            <a
+              class="bio-link"
+              href="https://react.dev/learn/passing-data-deeply-with-context"
+              target="_blank"
+              rel="noopener"
+              >Context API</a
+            ></span
+          >, and optimize performance with
+          <span class="bio-hl">code-splitting</span> and
+          <span class="bio-hl">lazy loading</span>.
+        </p>
+        <p class="about-bio">
+          My focus: data visualization with
+          <a
+            class="bio-link"
+            href="https://recharts.github.io/"
+            target="_blank"
+            rel="noopener"
+            >Recharts</a
+          >,
+
+          <a
+            class="bio-link"
+            href="https://www.amcharts.com/"
+            target="_blank"
+            rel="noopener"
+            >amCharts</a
+          >, and interactive maps via
+          <a
+            class="bio-link"
+            href="https://react-leaflet.js.org/"
+            target="_blank"
+            rel="noopener"
+            >React Leaflet</a
+          >. I transform complex financial and statistical data into
+          <span class="bio-em">intuitive</span>,
+          <span class="bio-em">actionable insights</span>.
+        </p>
+        <p class="about-bio">
+          Adopting
+          <a
+            class="bio-link"
+            href="https://www.typescriptlang.org/"
+            target="_blank"
+            rel="noopener"
+            >TypeScript</a
+          >
+          for type-safe code across the stack, and expanding into
+          <span class="bio-hl">full-stack development</span> with
+          <a
+            class="bio-link"
+            href="https://nodejs.org/en"
+            target="_blank"
+            rel="noopener"
+            >Node.js</a
+          >. Driven to build end-to-end solutions that are
+          <span class="bio-em">fast</span>,
+          <span class="bio-em">scalable</span>, and
+          <span class="bio-em">meaningful</span>.
+        </p>
+
+        <p class="about-bio">
+          Below are my projects — from first experiments to production
+          dashboards.
+          <span class="bio-hl">
+            Open to collaborations and new opportunities
+          </span>
+          . Let's build something meaningful. I bring discipline, rapid
+          learning, and a user-first mindset to every collaboration.
+        </p>
+      </div>
+      <div>
+        <div class="skills-col-label">skills &amp; tools</div>
+        <div class="skills-groups">
+          <div>
+            <div class="skill-group-title">Core</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">React</div>
+              <div class="skill-chip hi">JavaScript</div>
+              <div class="skill-chip hi">HTML / CSS</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Styling</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">Tailwind</div>
+              <div class="skill-chip hi">SCSS</div>
+              <div class="skill-chip hi">styled-components</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Architecture</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">React Router</div>
+              <div class="skill-chip hi">Context API</div>
+              <div class="skill-chip hi">REST APIs</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Charts &amp; Maps</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">Recharts</div>
+              <div class="skill-chip hi">amCharts</div>
+              <div class="skill-chip hi">React Leaflet</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Tooling</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">Git / GitHub</div>
+              <div class="skill-chip hi">Vite</div>
+              <div class="skill-chip hi">Webpack</div>
+              <div class="skill-chip hi">Vercel</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">AI-Assisted Dev</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">Claude Code</div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Up Next</div>
+            <div class="skill-chips">
+              <div class="skill-chip hi">TypeScript</div>
+              <div class="skill-chip hi">Node.js</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-toggle" id="about-toggle">›</div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="section">
+    <div class="section-label">02 — work</div>
+    <div class="projects-grid">
+      <!-- Professional: Environmental Statistics Portal -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://environment-statistics-portal.vercel.app"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t2">
+            <img
+              src="https://homepage-jade-one.vercel.app/f83066da5535323977f1.png"
+              alt="Environmental Statistics Portal"
+              loading="lazy" />
+            <div class="proj-tags">
+              <span class="proj-tag">Production</span>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Environmental Statistics Portal</div>
+            <div class="proj-desc">
+              Georgia's environmental indicators — air, water, biodiversity,
+              climate &amp; energy through interactive dashboards.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>React</span>
+              <span>React Router</span> <span>Recharts</span
+              ><span>amCharts</span>
+              <span>Leaflet</span>
+              <span>SCSS</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/environmental-statistics-portal"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+      <!-- Professional: Geostat Interactive Map -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://geostat-interactive-map.vercel.app/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t1">
+            <img
+              src="https://homepage-jade-one.vercel.app/efab0c27e01cf4cbab48.png"
+              alt="Geostat Interactive Map"
+              loading="lazy" />
+            <div class="proj-tags">
+              <span class="proj-tag">Production</span>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Geostat Interactive Map</div>
+            <div class="proj-desc">
+              Business statistics for Georgia — explore turnover, employment
+              &amp; 10+ indicators down to every municipality.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>React</span>
+              <span>Context API</span>
+              <span>React Leaflet</span>
+              <span>amCharts</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/geostat-interactive-map"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Professional: Energy Statistics Portal -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://energy-portal-seven.vercel.app"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t3">
+            <img
+              src="https://homepage-jade-one.vercel.app/a93071d265926a190b0f.png"
+              alt="Energy Statistics Portal"
+              loading="lazy" />
+            <div class="proj-tags">
+              <span class="proj-tag">Production</span>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Energy Statistics Portal</div>
+            <div class="proj-desc">
+              Georgia's energy production, consumption, imports &amp; exports —
+              rich interactive charts and filters.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>React</span>
+              <span>React Router</span>
+              <span>Recharts</span><span>SCSS</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/energy-statistics-portal"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Professional: Census 2024 Portal -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://census-2024.vercel.app"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t4">
+            <img
+              src="https://homepage-jade-one.vercel.app/8747fa468d054ea1762b.png"
+              alt="Census 2024 Portal"
+              loading="lazy" />
+            <div class="proj-tags">
+              <span class="proj-tag">Production</span>
+            </div>
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Census 2024 Portal</div>
+            <div class="proj-desc">
+              Public info portal for Georgia's 2024 Census — bilingual EN/GE,
+              accessible, built for mass reach.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>React</span>
+              <span>React Router</span>
+              <span>SCSS</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/census-2024-portal"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Shopping Cart -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://shopping-cart-three-ivory.vercel.app"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t5">
+            <img
+              src="https://homepage-jade-one.vercel.app/e6969c3d6af26dea5d11.png"
+              alt="Shopping Cart"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Shopping Cart</div>
+            <div class="proj-desc">
+              Online shopping SPA — browse products, manage cart, and track
+              totals in real time.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>React</span><span>React Router</span
+              ><span>styled-components</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/shopping-cart"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- CV Builder -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://cv-app-pi.vercel.app"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t6">
+            <img
+              src="https://homepage-jade-one.vercel.app/e42268078ed07b2d6d92.png"
+              alt="CV Builder"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">CV Builder</div>
+            <div class="proj-desc">
+              Build your resume from scratch with a live preview — first deep
+              dive into React state and components.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech"><span>React</span><span>SCSS</span></div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/cv-app"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Memory Card Game -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://memory-card-alpha-bay.vercel.app"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t7">
+            <img
+              src="https://homepage-jade-one.vercel.app/4eda916b753b31a50b68.png"
+              alt="Memory Card Game"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Memory Card Game</div>
+            <div class="proj-desc">
+              Click images without repeating — score resets if you click the
+              same one twice. Built with React &amp; SCSS.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>React</span>
+              <span>SCSS</span>
+              <span>REST API</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/memory-card"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Weather App -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://saba-bar95.github.io/weather-app/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t9">
+            <img
+              src="https://homepage-jade-one.vercel.app/3040dcfbdd7fc6c78527.png"
+              alt="Weather App"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Weather App</div>
+            <div class="proj-desc">
+              Live weather forecast from a public API — search by city, toggle
+              °C/°F, styled with SCSS.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>SCSS</span>
+              <span>JavaScript</span>
+              <span>REST API</span>
+              <span>Webpack</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/weather-app"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Todo List -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://saba-bar95.github.io/todo-list/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t1">
+            <img
+              src="https://homepage-jade-one.vercel.app/861bb8395b50f4e3f6dd.png"
+              alt="Todo List"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Todo List</div>
+            <div class="proj-desc">
+              Multi-project todo manager — add/delete projects, expand todos,
+              view and modify details.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>localStorage</span>
+              <span>Webpack</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/todo-list"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Library -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://saba-bar95.github.io/library/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t3">
+            <img
+              src="https://homepage-jade-one.vercel.app/0f1cea4a13f7e740be05.png"
+              alt="Library"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Book Library</div>
+            <div class="proj-desc">
+              Add books with custom details, toggle read/unread status, or
+              remove them entirely.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span> HTML </span>
+              <span>CSS</span>
+              <span>JS Object Constructors </span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/library"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://saba-bar95.github.io/admin-dashboard/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t4">
+            <img
+              src="https://homepage-jade-one.vercel.app/70eb30f5c4db4870b008.png"
+              alt="Admin Dashboard"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Admin Dashboard</div>
+            <div class="proj-desc">
+              CSS Grid deep-dive — a fully laid-out admin UI built to master
+              grid areas and template properties.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech"><span>HTML</span><span>CSS Grid</span></div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/admin-dashboard"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Calculator -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://saba-bar95.github.io/calculator/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t6">
+            <img
+              src="https://homepage-jade-one.vercel.app/551f5b4dfd6e10d28889.png"
+              alt="Calculator"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Calculator</div>
+            <div class="proj-desc">
+              Keyboard-friendly calculator with full operator support — my first
+              real JavaScript project.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript Basics</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/calculator"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Etch A Sketch -->
+      <div class="proj-card">
+        <a
+          class="proj-card-link"
+          href="https://saba-bar95.github.io/etch-a-sketch/"
+          target="_blank"
+          rel="noopener">
+          <div class="proj-thumb t6">
+            <img
+              src="https://homepage-jade-one.vercel.app/d6d1fa5086314c0c14a1.png"
+              alt="Etch A Sketch"
+              loading="lazy" />
+          </div>
+          <div class="proj-info">
+            <div class="proj-name">Etch A Sketch</div>
+            <div class="proj-desc">
+              Draw on a resizable pixel grid — pick colors, toggle rainbow mode,
+              and clear the canvas with a click.
+            </div>
+          </div>
+          <div class="proj-stack">
+            <div class="proj-tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript Basics</span>
+            </div>
+            <div style="align-self: end">
+              <a
+                class="proj-github"
+                href="https://github.com/saba-bar95/etch-a-sketch"
+                target="_blank"
+                rel="noopener"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="section-label">03 — contact</div>
+    <h2>let's build<br />something <em>great</em></h2>
+    <p class="contact-sub">
+      Open to freelance projects, full-time roles,<br />and collaborations that
+      are fast, scalable, and meaningful.
+    </p>
+    <a class="contact-email" href="mailto:s.barbakadze95@gmail.com"
+      >s.barbakadze95@gmail.com</a
+    >
+    <div class="contact-links">
+      <a
+        class="contact-link"
+        href="https://github.com/saba-bar95"
+        target="_blank"
+        rel="noopener"
+        >GitHub</a
+      >
+    </div>
+    <div class="contact-footer">
+      © 2026 saba barbakadze · vibe-coded with
+      <span style="color: #c8f53b90">Claude Code</span>
+    </div>
+  </section>
+</div>
+
+<!-- Fixed UI layers -->
+<canvas id="spotlight"></canvas>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<script>
+  /* ── Particle background ── */
+  (function () {
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let W, H;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const COUNT = 70,
+      LINK = 130,
+      REPEL = 90;
+    const particles = Array.from({ length: COUNT }, () => {
+      const a = Math.random() * Math.PI * 2,
+        s = 0.18 + Math.random() * 0.32;
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        r: 0.8 + Math.random() * 1.2,
+        lime: Math.random() > 0.45,
+      };
+    });
+
+    let mx = -999,
+      my = -999;
+    document.addEventListener("mousemove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of particles) {
+        const dx = p.x - mx,
+          dy = p.y - my,
+          d2 = dx * dx + dy * dy;
+        if (d2 < REPEL * REPEL && d2 > 0) {
+          const d = Math.sqrt(d2),
+            f = ((REPEL - d) / REPEL) * 0.012;
+          p.vx += (dx / d) * f;
+          p.vy += (dy / d) * f;
+          const spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+          if (spd > 1.4) {
+            p.vx = (p.vx / spd) * 1.4;
+            p.vy = (p.vy / spd) * 1.4;
+          }
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) {
+          p.x = 0;
+          p.vx *= -1;
+        }
+        if (p.x > W) {
+          p.x = W;
+          p.vx *= -1;
+        }
+        if (p.y < 0) {
+          p.y = 0;
+          p.vy *= -1;
+        }
+        if (p.y > H) {
+          p.y = H;
+          p.vy *= -1;
+        }
+      }
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i < COUNT; i++) {
+        for (let j = i + 1; j < COUNT; j++) {
+          const a = particles[i],
+            b = particles[j];
+          const d = Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
+          if (d < LINK) {
+            ctx.strokeStyle = `rgba(200,245,59,${(1 - d / LINK) * 0.16})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.lime
+          ? "rgba(200,245,59,0.38)"
+          : "rgba(240,237,232,0.18)";
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+
+  /* ── About panel toggle ── */
+  (function () {
+    const toggle = document.getElementById("about-toggle");
+    const grid = document.querySelector("#about .about-grid");
+    toggle.addEventListener("click", () => {
+      grid.classList.toggle("show-skills");
+      toggle.classList.toggle("flipped");
+    });
+  })();
+
+  /* ── Project cards fade-in ── */
+  (function () {
+    const cards = document.querySelectorAll(".proj-card");
+    let revealed = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (revealed) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealed = true;
+            cards.forEach((card, i) => {
+              card.style.animationDelay = i * 0.2 + "s";
+              card.classList.add("visible");
+            });
+            cards.forEach((card) => observer.unobserve(card));
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+    cards.forEach((card) => observer.observe(card));
+  })();
+
+  /* ── Section scroll (nav + data-scroll buttons) ── */
+  (function () {
+    const pf = document.querySelector(".pf");
+
+    function scrollTo(id) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Nav links
+    document.querySelectorAll(".nav-links a").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = a.getAttribute("href").slice(1);
+        scrollTo(id);
+      });
+    });
+
+    // data-scroll buttons (nav-cta, btn-primary)
+    document.querySelectorAll("[data-scroll]").forEach((el) => {
+      el.addEventListener("click", () => scrollTo(el.dataset.scroll));
+    });
+
+    // Active nav link on scroll
+    const sections = ["home", "about", "work", "contact"];
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const id = e.target.id;
+            navLinks.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      },
+      { root: pf, threshold: 0, rootMargin: "-50% 0px -50% 0px" },
+    );
+
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  })();
+
+  /* ── Custom cursor + spotlight + click burst + magnetic ── */
+  (function () {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const dot = document.getElementById("cursor-dot");
+    const ring = document.getElementById("cursor-ring");
+    const canvas = document.getElementById("spotlight");
+    const ctx = canvas.getContext("2d");
+
+    let mx = -999,
+      my = -999,
+      rx = -999,
+      ry = -999,
+      visible = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawSpotlight() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!visible) return;
+      const g = ctx.createRadialGradient(mx, my, 0, mx, my, 260);
+      g.addColorStop(0, "rgba(200,245,59,0.055)");
+      g.addColorStop(0.5, "rgba(200,245,59,0.018)");
+      g.addColorStop(1, "transparent");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!visible) {
+        rx = mx;
+        ry = my;
+        visible = true;
+        dot.style.opacity = "1";
+        ring.style.opacity = "1";
+      }
+      dot.style.left = mx + "px";
+      dot.style.top = my + "px";
+    });
+    document.addEventListener("mouseleave", () => {
+      visible = false;
+      dot.style.opacity = "0";
+      ring.style.opacity = "0";
+    });
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+    function tick() {
+      rx = lerp(rx, mx, 0.11);
+      ry = lerp(ry, my, 0.11);
+      ring.style.left = rx + "px";
+      ring.style.top = ry + "px";
+      drawSpotlight();
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    const interactives = document.querySelectorAll(
+      "a, .nav-cta, .btn-primary, .btn-ghost, .proj-card, .skill-chip, .hero-badge, .contact-link, .contact-email",
+    );
+    interactives.forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        dot.classList.add("active");
+        ring.classList.add("active");
+      });
+      el.addEventListener("mouseleave", () => {
+        dot.classList.remove("active");
+        ring.classList.remove("active");
+      });
+    });
+
+    document.addEventListener("mousedown", () =>
+      ring.classList.add("clicking"),
+    );
+    document.addEventListener("mouseup", () =>
+      ring.classList.remove("clicking"),
+    );
+
+    document.addEventListener("click", (e) => {
+      const burst = document.createElement("div");
+      burst.className = "click-burst";
+      burst.style.left = e.clientX + "px";
+      burst.style.top = e.clientY + "px";
+      for (let i = 0; i < 2; i++) {
+        const r = document.createElement("div");
+        r.className = "c-ring";
+        burst.appendChild(r);
+      }
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement("div");
+        p.className = "c-dot";
+        p.style.setProperty("--a", (i / 8) * 360 + "deg");
+        p.style.setProperty("--d", i * 0.018 + "s");
+        burst.appendChild(p);
+      }
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 800);
+    });
+
+    document.querySelectorAll(".btn-primary, .nav-cta").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.28}px,${(e.clientY - (r.top + r.height / 2)) * 0.28}px)`;
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  })();
+</script>
