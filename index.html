@@ -666,16 +666,32 @@
   .proj-card {
     position: relative;
   }
-  .proj-github {
+  .proj-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-end;
+    padding: 0 10px;
+  }
+  .proj-github,
+  .proj-live {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.45);
     text-decoration: none;
     transition: color 0.25s;
     width: max-content;
     display: block;
-    padding: 0 10px;
+  }
+  .proj-github {
+    color: rgba(255, 255, 255, 0.45);
   }
   .proj-github:hover {
+    color: #c8f53b;
+  }
+  .proj-live {
+    color: #c8f53b88;
+    font-size: 11px;
+  }
+  .proj-live:hover {
     color: #c8f53b;
   }
 
@@ -1346,7 +1362,7 @@
   <section id="work" class="section">
     <div class="section-label">02 — work</div>
     <div class="projects-grid">
-      <!-- Professional: Environmental Statistics Portal -->
+      <!-- Environmental Statistics Portal -->
       <div class="proj-card">
         <a
           class="proj-card-link"
@@ -1371,27 +1387,32 @@
               climate &amp; energy through interactive dashboards.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>React</span>
-              <span>React Router</span> <span>Recharts</span
-              ><span>amCharts</span>
-              <span>Leaflet</span>
-              <span>SCSS</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/environmental-statistics-portal"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>React</span><span>React Router</span><span>Recharts</span
+            ><span>amCharts</span><span>Leaflet</span><span>SCSS</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/environmental-statistics-portal"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+            <a
+              class="proj-live"
+              href="https://environment.geostat.ge/"
+              target="_blank"
+              rel="noopener"
+              >geostat.ge ↗</a
+            >
+          </div>
+        </div>
       </div>
-      <!-- Professional: Geostat Interactive Map -->
+
+      <!-- Geostat Interactive Map -->
       <div class="proj-card">
         <a
           class="proj-card-link"
@@ -1416,27 +1437,32 @@
               &amp; 10+ indicators down to every municipality.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>React</span>
-              <span>Context API</span>
-              <span>React Leaflet</span>
-              <span>amCharts</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/geostat-interactive-map"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>React</span><span>Context API</span><span>React Leaflet</span
+            ><span>amCharts</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/geostat-interactive-map"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+            <a
+              class="proj-live"
+              href="https://gis.geostat.ge/ge/"
+              target="_blank"
+              rel="noopener"
+              >geostat.ge ↗</a
+            >
+          </div>
+        </div>
       </div>
 
-      <!-- Professional: Energy Statistics Portal -->
+      <!-- Energy Statistics Portal -->
       <div class="proj-card">
         <a
           class="proj-card-link"
@@ -1461,26 +1487,32 @@
               rich interactive charts and filters.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>React</span>
-              <span>React Router</span>
-              <span>Recharts</span><span>SCSS</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/energy-statistics-portal"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>React</span><span>React Router</span><span>Recharts</span
+            ><span>SCSS</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/energy-statistics-portal"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+            <a
+              class="proj-live"
+              href="https://energy.geostat.ge/"
+              target="_blank"
+              rel="noopener"
+              >geostat.ge ↗</a
+            >
+          </div>
+        </div>
       </div>
 
-      <!-- Professional: Census 2024 Portal -->
+      <!-- Census 2024 Portal -->
       <div class="proj-card">
         <a
           class="proj-card-link"
@@ -1505,23 +1537,28 @@
               accessible, built for mass reach.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>React</span>
-              <span>React Router</span>
-              <span>SCSS</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/census-2024-portal"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>React</span><span>React Router</span><span>SCSS</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/census-2024-portal"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+            <a
+              class="proj-live"
+              href="https://census2024.geostat.ge/"
+              target="_blank"
+              rel="noopener"
+              >geostat.ge ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Shopping Cart -->
@@ -1546,22 +1583,22 @@
               totals in real time.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>React</span><span>React Router</span
-              ><span>styled-components</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/shopping-cart"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>React</span><span>React Router</span
+            ><span>styled-components</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/shopping-cart"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- CV Builder -->
@@ -1586,19 +1623,19 @@
               dive into React state and components.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech"><span>React</span><span>SCSS</span></div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/cv-app"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech"><span>React</span><span>SCSS</span></div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/cv-app"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Memory Card Game -->
@@ -1623,23 +1660,21 @@
               same one twice. Built with React &amp; SCSS.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>React</span>
-              <span>SCSS</span>
-              <span>REST API</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/memory-card"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>React</span><span>SCSS</span><span>REST API</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/memory-card"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Weather App -->
@@ -1664,24 +1699,22 @@
               °C/°F, styled with SCSS.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>SCSS</span>
-              <span>JavaScript</span>
-              <span>REST API</span>
-              <span>Webpack</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/weather-app"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>SCSS</span><span>JavaScript</span><span>REST API</span
+            ><span>Webpack</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/weather-app"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Todo List -->
@@ -1706,24 +1739,22 @@
               view and modify details.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>localStorage</span>
-              <span>Webpack</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/todo-list"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>CSS</span><span>JavaScript</span><span>localStorage</span
+            ><span>Webpack</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/todo-list"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Library -->
@@ -1748,23 +1779,21 @@
               remove them entirely.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span> HTML </span>
-              <span>CSS</span>
-              <span>JS Object Constructors </span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/library"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>HTML</span><span>CSS</span><span>JS Object Constructors</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/library"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Admin Dashboard -->
@@ -1789,19 +1818,19 @@
               grid areas and template properties.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech"><span>HTML</span><span>CSS Grid</span></div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/admin-dashboard"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech"><span>HTML</span><span>CSS Grid</span></div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/admin-dashboard"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Calculator -->
@@ -1826,21 +1855,21 @@
               real JavaScript project.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>HTML</span><span>CSS</span><span>JavaScript Basics</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/calculator"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>HTML</span><span>CSS</span><span>JavaScript Basics</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/calculator"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
 
       <!-- Etch A Sketch -->
@@ -1865,21 +1894,21 @@
               and clear the canvas with a click.
             </div>
           </div>
-          <div class="proj-stack">
-            <div class="proj-tech">
-              <span>HTML</span><span>CSS</span><span>JavaScript Basics</span>
-            </div>
-            <div style="align-self: end">
-              <a
-                class="proj-github"
-                href="https://github.com/saba-bar95/etch-a-sketch"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
         </a>
+        <div class="proj-stack">
+          <div class="proj-tech">
+            <span>HTML</span><span>CSS</span><span>JavaScript Basics</span>
+          </div>
+          <div class="proj-links">
+            <a
+              class="proj-github"
+              href="https://github.com/saba-bar95/etch-a-sketch"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
       </div>
     </div>
   </section>
