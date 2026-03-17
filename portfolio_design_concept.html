@@ -191,12 +191,27 @@
   /* ── Home ── */
   /* ── Reveal animations ── */
   @keyframes text-shimmer {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
   }
   @keyframes glow-pulse {
-    0%, 100% { text-shadow: 0 0 8px #c8f53b40, 0 0 20px #c8f53b20; color: #c8f53b; }
-    50% { text-shadow: 0 0 16px #c8f53b80, 0 0 40px #c8f53b40; color: #d4ff50; }
+    0%,
+    100% {
+      text-shadow:
+        0 0 8px #c8f53b40,
+        0 0 20px #c8f53b20;
+      color: #c8f53b;
+    }
+    50% {
+      text-shadow:
+        0 0 16px #c8f53b80,
+        0 0 40px #c8f53b40;
+      color: #d4ff50;
+    }
   }
   @keyframes reveal-up {
     from {
@@ -268,12 +283,21 @@
     letter-spacing: -2px;
     margin-bottom: 24px;
     max-width: 600px;
-    background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #c8f53b 50%, #ffffff 60%, #ffffff 100%);
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ffffff 40%,
+      #c8f53b 50%,
+      #ffffff 60%,
+      #ffffff 100%
+    );
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both, text-shimmer 6s ease-in-out 1.5s infinite;
+    animation:
+      reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both,
+      text-shimmer 6s ease-in-out 1.5s infinite;
   }
   #home h1 em {
     font-style: italic;
@@ -314,8 +338,27 @@
   .btn-ghost {
     font-size: 14px;
     color: #ffffff60;
-    text-decoration: underline;
     cursor: pointer;
+    text-decoration: none;
+    padding: 14px 28px;
+    border: 1px solid #ffffff20;
+    border-radius: 100px;
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      background 0.3s ease,
+      transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.3s ease;
+  }
+  .btn-ghost:hover {
+    color: #c8f53b;
+    border-color: #c8f53b60;
+    box-shadow: 0 0 20px #c8f53b15;
+  }
+  .btn-ghost:active {
+    transform: scale(0.95);
+    background: #c8f53b10;
+    border-color: #c8f53b;
   }
   .scroll-arrow {
     display: flex;
@@ -486,8 +529,10 @@
   #work .projects-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
+    gap: 28px 16px;
     justify-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
   }
   .proj-card {
     border: 0.5px solid #ffffff14;
@@ -650,7 +695,14 @@
     letter-spacing: -2px;
     margin-bottom: 20px;
     max-width: 500px;
-    background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #c8f53b 50%, #ffffff 60%, #ffffff 100%);
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ffffff 40%,
+      #c8f53b 50%,
+      #ffffff 60%,
+      #ffffff 100%
+    );
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -845,11 +897,26 @@
   .about-toggle {
     display: none;
   }
-  @media (max-width: 1400px) {
+  @media (max-width: 1600px) {
+    #about h2 {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+    .about-bio {
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .about-bio + .about-bio {
+      font-size: 12.5px;
+    }
+    #about .about-grid > div:nth-child(1) {
+      max-width: 60%;
+    }
     #about .about-grid {
       grid-template-columns: 1fr;
       gap: 0;
       position: relative;
+      justify-items: start;
     }
     #about .about-grid > div:nth-child(1),
     #about .about-grid > div:nth-child(2) {
@@ -870,23 +937,29 @@
       opacity: 0;
       transform: translateX(-30px);
       pointer-events: none;
+      height: 0;
+      overflow: hidden;
     }
     #about .about-grid.show-skills > div:nth-child(2) {
+      position: relative;
       opacity: 1;
       transform: translateX(0);
       pointer-events: auto;
+      justify-self: center;
     }
     .about-toggle {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      min-width: 40px;
+      max-width: 40px;
+      min-height: 40px;
+      max-height: 40px;
       border: 1px solid #ffffff20;
       border-radius: 50%;
       cursor: pointer;
       color: #ffffff60;
-      margin: 32px auto 0;
+      margin: 32px 0 0;
       transition:
         color 0.2s,
         border-color 0.2s,
@@ -898,6 +971,7 @@
     }
     .about-toggle.flipped {
       transform: rotate(180deg);
+      margin: 32px auto 0;
     }
   }
   @media (max-width: 768px) {
@@ -1032,7 +1106,7 @@
     </p> -->
     <div class="hero-actions">
       <div class="btn-primary" data-scroll="work">view my work</div>
-      <div class="btn-ghost">download cv</div>
+      <a class="btn-ghost" href="cv.pdf" download>download cv</a>
     </div>
     <div class="scroll-arrow" data-scroll="about">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -1041,7 +1115,8 @@
           stroke="#ffffff40"
           stroke-width="1"
           stroke-linecap="round"
-          stroke-linejoin="round" />
+          stroke-linejoin="round"
+        />
       </svg>
       scroll
     </div>
@@ -1078,7 +1153,8 @@
               class="bio-link"
               href="https://vite.dev/"
               target="_blank"
-              rel="noopener">
+              rel="noopener"
+            >
               Vite
             </a>
           </span>
@@ -1088,7 +1164,8 @@
               class="bio-link"
               href="https://vercel.com/"
               target="_blank"
-              rel="noopener">
+              rel="noopener"
+            >
               Vercel
             </a>
           </span>
@@ -1100,7 +1177,8 @@
               class="bio-link"
               href="https://tailwindcss.com/"
               target="_blank"
-              rel="noopener">
+              rel="noopener"
+            >
               Tailwind CSS
             </a> </span
           >,
@@ -1109,7 +1187,8 @@
               class="bio-link"
               href="https://sass-lang.com/"
               target="_blank"
-              rel="noopener">
+              rel="noopener"
+            >
               SCSS
             </a>
           </span>
@@ -1119,7 +1198,8 @@
               class="bio-link"
               href="https://styled-components.com/"
               target="_blank"
-              rel="noopener">
+              rel="noopener"
+            >
               styled-components
             </a>
           </span>
@@ -1129,7 +1209,8 @@
               href="https://claude.com/product/claude-code"
               class="bio-link"
               target="_blank"
-              rel="noopener">
+              rel="noopener"
+            >
               Claude Code
             </a>
           </span>
@@ -1305,12 +1386,14 @@
           class="proj-card-link"
           href="https://environment-statistics-portal.vercel.app"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t2">
             <img
               src="https://homepage-jade-one.vercel.app/f83066da5535323977f1.png"
               alt="Environmental Statistics Portal"
-              loading="lazy" />
+              loading="lazy"
+            />
             <div class="proj-tags">
               <span class="proj-tag">Production</span>
             </div>
@@ -1348,12 +1431,14 @@
           class="proj-card-link"
           href="https://geostat-interactive-map.vercel.app/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t1">
             <img
               src="https://homepage-jade-one.vercel.app/efab0c27e01cf4cbab48.png"
               alt="Geostat Interactive Map"
-              loading="lazy" />
+              loading="lazy"
+            />
             <div class="proj-tags">
               <span class="proj-tag">Production</span>
             </div>
@@ -1391,12 +1476,14 @@
           class="proj-card-link"
           href="https://energy-portal-seven.vercel.app"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t3">
             <img
               src="https://homepage-jade-one.vercel.app/a93071d265926a190b0f.png"
               alt="Energy Statistics Portal"
-              loading="lazy" />
+              loading="lazy"
+            />
             <div class="proj-tags">
               <span class="proj-tag">Production</span>
             </div>
@@ -1433,12 +1520,14 @@
           class="proj-card-link"
           href="https://census-2024.vercel.app"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t4">
             <img
               src="https://homepage-jade-one.vercel.app/8747fa468d054ea1762b.png"
               alt="Census 2024 Portal"
-              loading="lazy" />
+              loading="lazy"
+            />
             <div class="proj-tags">
               <span class="proj-tag">Production</span>
             </div>
@@ -1475,12 +1564,14 @@
           class="proj-card-link"
           href="https://shopping-cart-three-ivory.vercel.app"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t5">
             <img
               src="https://homepage-jade-one.vercel.app/e6969c3d6af26dea5d11.png"
               alt="Shopping Cart"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Shopping Cart</div>
@@ -1513,12 +1604,14 @@
           class="proj-card-link"
           href="https://cv-app-pi.vercel.app"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t6">
             <img
               src="https://homepage-jade-one.vercel.app/e42268078ed07b2d6d92.png"
               alt="CV Builder"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">CV Builder</div>
@@ -1548,12 +1641,14 @@
           class="proj-card-link"
           href="https://memory-card-alpha-bay.vercel.app"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t7">
             <img
               src="https://homepage-jade-one.vercel.app/4eda916b753b31a50b68.png"
               alt="Memory Card Game"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Memory Card Game</div>
@@ -1587,12 +1682,14 @@
           class="proj-card-link"
           href="https://saba-bar95.github.io/weather-app/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t9">
             <img
               src="https://homepage-jade-one.vercel.app/3040dcfbdd7fc6c78527.png"
               alt="Weather App"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Weather App</div>
@@ -1627,12 +1724,14 @@
           class="proj-card-link"
           href="https://saba-bar95.github.io/todo-list/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t1">
             <img
               src="https://homepage-jade-one.vercel.app/861bb8395b50f4e3f6dd.png"
               alt="Todo List"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Todo List</div>
@@ -1667,12 +1766,14 @@
           class="proj-card-link"
           href="https://saba-bar95.github.io/library/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t3">
             <img
               src="https://homepage-jade-one.vercel.app/0f1cea4a13f7e740be05.png"
               alt="Library"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Book Library</div>
@@ -1706,12 +1807,14 @@
           class="proj-card-link"
           href="https://saba-bar95.github.io/admin-dashboard/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t4">
             <img
               src="https://homepage-jade-one.vercel.app/70eb30f5c4db4870b008.png"
               alt="Admin Dashboard"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Admin Dashboard</div>
@@ -1741,12 +1844,14 @@
           class="proj-card-link"
           href="https://saba-bar95.github.io/calculator/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t6">
             <img
               src="https://homepage-jade-one.vercel.app/551f5b4dfd6e10d28889.png"
               alt="Calculator"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Calculator</div>
@@ -1778,12 +1883,14 @@
           class="proj-card-link"
           href="https://saba-bar95.github.io/etch-a-sketch/"
           target="_blank"
-          rel="noopener">
+          rel="noopener"
+        >
           <div class="proj-thumb t6">
             <img
               src="https://homepage-jade-one.vercel.app/d6d1fa5086314c0c14a1.png"
               alt="Etch A Sketch"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <div class="proj-info">
             <div class="proj-name">Etch A Sketch</div>
