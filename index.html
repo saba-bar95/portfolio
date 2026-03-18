@@ -912,6 +912,9 @@
     display: none;
   }
   @media (max-width: 1600px) {
+    #about {
+      padding-bottom: 50px;
+    }
     #about h2 {
       font-size: 36px;
       margin-bottom: 18px;
@@ -969,11 +972,11 @@
       max-width: 40px;
       min-height: 40px;
       max-height: 40px;
+      margin-top: 32px;
       border: 1px solid #ffffff20;
       border-radius: 50%;
       cursor: pointer;
       color: #ffffff60;
-      margin: 32px 0 0;
       transition:
         color 0.2s,
         border-color 0.2s,
@@ -985,7 +988,21 @@
     }
     .about-toggle.flipped {
       transform: rotate(180deg);
-      margin: 32px auto 0;
+    }
+  }
+  @media (max-width: 1200px) {
+    #about .about-grid > div:nth-child(1) {
+      max-width: 70%;
+    }
+  }
+  @media (max-width: 1000px) {
+    #about .about-grid > div:nth-child(1) {
+      max-width: 80%;
+    }
+  }
+  @media (max-width: 800px) {
+    #about .about-grid > div:nth-child(1) {
+      max-width: 100%;
     }
   }
   @media (max-width: 768px) {
@@ -1028,6 +1045,13 @@
     }
     #contact h2 {
       font-size: 40px;
+    }
+    .about-toggle {
+      min-width: 36px;
+      max-width: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      margin-top: 24px;
     }
   }
   @media (max-width: 480px) {
@@ -1073,6 +1097,14 @@
     #contact h2 {
       font-size: 32px;
       letter-spacing: -1px;
+    }
+    .about-toggle {
+      min-width: 32px;
+      max-width: 32px;
+      min-height: 32px;
+      max-height: 32px;
+      margin-top: 20px;
+      font-size: 14px;
     }
     .contact-email {
       font-size: 16px;
