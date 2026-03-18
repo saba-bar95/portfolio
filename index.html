@@ -539,17 +539,13 @@
     cursor: pointer;
     transition:
       border-color 0.3s,
-      transform 0.2s;
+      transform 0.2s,
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     background: #111;
     max-width: 350px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  .proj-card.visible {
-    animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .proj-card:hover {
     border-color: #ffffff30;
@@ -2063,18 +2059,18 @@
   /* ── Project cards fade-in ── */
   (function () {
     const cards = document.querySelectorAll(".proj-card");
-    let revealed = false;
+    cards.forEach((card) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(30px)";
+    });
     const observer = new IntersectionObserver(
       (entries) => {
-        if (revealed) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            revealed = true;
-            cards.forEach((card, i) => {
-              card.style.animationDelay = i * 0.2 + "s";
-              card.classList.add("visible");
-            });
-            cards.forEach((card) => observer.unobserve(card));
+            const card = entry.target;
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+            observer.unobserve(card);
           }
         });
       },
@@ -2118,6 +2114,32 @@
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
+  })();
+
+  /* ── Scroll up from contact → top of work ── */
+  (function () {
+    const contact = document.getElementById("contact");
+    const work = document.getElementById("work");
+    const pf = document.querySelector(".pf");
+    if (!contact || !work || !pf) return;
+    let atContact = false;
+    new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (atContact = e.isIntersecting));
+      },
+      { root: pf, threshold: 0.5 },
+    ).observe(contact);
+    pf.addEventListener(
+      "wheel",
+      (e) => {
+        if (atContact && e.deltaY < 0) {
+          e.preventDefault();
+          work.scrollIntoView({ behavior: "smooth", block: "start" });
+          atContact = false;
+        }
+      },
+      { passive: false },
+    );
   })();
 
   /* ── Custom cursor + spotlight + click burst + magnetic ── */
