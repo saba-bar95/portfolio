@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Saba Barbakadze — CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Source+Sans+3:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a0a0a;
+        --muted: #444;
+        --accent: #5a7a12;
+        --rule: #ddd;
+        --head: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+        --body: "DM Sans", "Segoe UI", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      @page {
+        size: A4;
+        margin: 11mm 13mm;
+      }
+      body {
+        font-family: var(--body);
+        font-size: 9.75pt;
+        line-height: 1.38;
+        color: var(--ink);
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 11mm 13mm;
+      }
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-family: var(--head);
+        font-size: 22pt;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+      }
+      .title {
+        font-family: var(--head);
+        font-size: 10.5pt;
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 3px;
+      }
+      .contact {
+        margin-top: 6px;
+        font-size: 9pt;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
+      .contact a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      h2 {
+        font-family: var(--head);
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 9px 0 5px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--rule);
+      }
+      p {
+        color: var(--muted);
+        text-align: justify;
+      }
+      .job {
+        margin-bottom: 8px;
+      }
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .job-head strong {
+        font-size: 10pt;
+        color: var(--ink);
+      }
+      .job-head span,
+      .edu-date {
+        font-size: 9pt;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .org {
+        font-size: 9pt;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      ul {
+        margin-left: 13px;
+        color: var(--muted);
+      }
+      li {
+        margin-bottom: 2px;
+      }
+      .projects {
+        font-size: 9.5pt;
+        color: var(--muted);
+      }
+      .projects a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 18px;
+        font-size: 9pt;
+      }
+      .skills-grid dt {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .skills-grid dd {
+        color: var(--muted);
+        margin: 0;
+      }
+      .edu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .edu-block {
+        margin-bottom: 6px;
+      }
+      .edu-block strong {
+        font-size: 9.5pt;
+        color: var(--ink);
+      }
+      .edu-block .org {
+        margin-bottom: 0;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Saba Barbakadze</h1>
+      <div class="title">Frontend Developer</div>
+      <div class="contact">
+        <span>+995 551 104 483</span>
+        <a href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
+        <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
+        <a href="https://github.com/saba-bar95">github.com/saba-bar95</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        Frontend developer focused on data-rich React applications and production
+        statistical portals. Builds bilingual (English / Georgian) SPAs that turn
+        complex public data into clear dashboards with charts, maps, and accessible
+        UX. Economics graduate and former accountant; brings structured thinking and
+        attention to detail to every release. Open to new opportunities with
+        meaningful product impact.
+      </p>
+    </section>
+
+    <section>
+      <h2>Work Experience</h2>
+      <div class="job">
+        <div class="job-head">
+          <strong>Frontend Developer</strong>
+          <span>Sep 2024 – Present</span>
+        </div>
+        <div class="org">
+          National Statistics Office of Georgia (Geostat) · Tbilisi, Georgia
+        </div>
+        <ul>
+          <li>
+            Develop and maintain production statistical portals as React SPAs —
+            environment, demographics, disability, energy, census, and interactive
+            GIS map.
+          </li>
+          <li>
+            Deliver fully bilingual interfaces with React Router, Context API, and
+            REST API integration.
+          </li>
+          <li>
+            Build data visualizations with Recharts, amCharts, and React Leaflet;
+            present complex indicators in usable, navigable layouts.
+          </li>
+          <li>
+            Use Vite for builds, Vercel for staging, and Git/GitHub for version
+            control; production deployments on geostat.ge domains.
+          </li>
+          <li>
+            Work with Cursor as an AI pair programmer to accelerate debugging and
+            refactors while owning architecture and production quality.
+          </li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <strong>Accountant</strong>
+          <span>Nov 2019 – Nov 2022</span>
+        </div>
+        <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
+        <ul>
+          <li>Managed bookkeeping, monthly reporting, and tax filings.</li>
+          <li>
+            Built habits of accuracy and structured workflows that support reliable
+            software delivery.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Production Projects</h2>
+      <p class="projects">
+        Environmental Statistics Portal · Demographic Statistics Portal ·
+        Disability Statistics Portal · Geostat Interactive Map · Energy Statistics
+        Portal · Census 2024 Portal — live on geostat.ge · Portfolio:
+        <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills-grid">
+        <dt>Frontend</dt>
+        <dd>HTML, CSS, JavaScript, React, React Router, Context API</dd>
+        <dt>Styling</dt>
+        <dd>Tailwind CSS, SCSS, styled-components</dd>
+        <dt>Charts &amp; Maps</dt>
+        <dd>Recharts, amCharts, React Leaflet, GeoJSON</dd>
+        <dt>Tooling</dt>
+        <dd>Vite, Webpack, Vercel, Git, GitHub</dd>
+        <dt>i18n</dt>
+        <dd>i18next (bilingual EN / KA)</dd>
+        <dt>Workflow</dt>
+        <dd>Cursor (AI-assisted development)</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-block">
+        <div class="edu-row">
+          <strong>Master's — Economics</strong>
+          <span class="edu-date">2017 – 2019</span>
+        </div>
+        <div class="org">Tbilisi State University</div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-row">
+          <strong>Bachelor's — Economics</strong>
+          <span class="edu-date">2013 – 2017</span>
+        </div>
+        <div class="org">Tbilisi State University</div>
+      </div>
+    </section>
+  </body>
+</html>
