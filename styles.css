@@ -539,6 +539,23 @@
     font-style: italic;
     letter-spacing: 0.2px;
   }
+  .project-group {
+    margin-bottom: 40px;
+  }
+  .project-group:last-child {
+    margin-bottom: 0;
+  }
+  .project-group-title {
+    font-family: "Syne", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c8f53b;
+    margin: 0 auto 20px;
+    max-width: 1200px;
+    padding-left: 4px;
+  }
   #work .projects-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;

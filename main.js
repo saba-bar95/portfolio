@@ -34,6 +34,14 @@
       </div>`;
     }
 
+    function renderGroup(title, projects) {
+      if (!projects?.length) return "";
+      return `<div class="project-group">
+        <h3 class="project-group-title">${title}</h3>
+        <div class="projects-grid">${projects.map(renderProject).join("")}</div>
+      </div>`;
+    }
+
     function renderSkills(groups) {
       return groups
         .map(
@@ -47,9 +55,13 @@
         .join("");
     }
 
-    const projectsGrid = document.getElementById("projects-grid");
+    const projectsRoot = document.getElementById("projects-root");
     const skillsGroups = document.getElementById("skills-groups");
-    if (projectsGrid) projectsGrid.innerHTML = PROJECTS.map(renderProject).join("");
+    if (projectsRoot) {
+      projectsRoot.innerHTML =
+        renderGroup("Frontend + Backend", FULLSTACK_PROJECTS) +
+        renderGroup("Frontend", FRONTEND_PROJECTS);
+    }
     if (skillsGroups) skillsGroups.innerHTML = renderSkills(SKILL_GROUPS);
   })();
 

@@ -1,4 +1,24 @@
-const PROJECTS = [
+const FULLSTACK_PROJECTS = [
+  {
+    name: "Mise",
+    link: "https://mise-app-hazel.vercel.app/",
+    image: "images/mise.png",
+    thumb: "t1",
+    desc: "Multi-tenant kitchen ops — stock, recipes, production, sales, overhead, and P&L with Excel-style cost logic. Clerk auth, bilingual KA/EN.",
+    tech: ["React", "TypeScript", "Tailwind", "Clerk", "Hono", "Neon"],
+  },
+  {
+    name: "Mini Message Board",
+    link: "https://mini-message-board-production-f179c.up.railway.app/",
+    image: "images/mini-message-board.png",
+    thumb: "t5",
+    desc: "Express + EJS message board — browse messages, view details, and post new ones. Modular routers, validation, and custom error handling.",
+    tech: ["Node.js", "Express", "EJS", "Pico CSS"],
+    github: "https://github.com/saba-bar95/mini-message-board",
+  },
+];
+
+const FRONTEND_PROJECTS = [
   {
     name: "Environmental Statistics Portal",
     link: "https://environment-statistics-portal.vercel.app",
@@ -6,7 +26,7 @@ const PROJECTS = [
     thumb: "t2",
     production: true,
     desc: "Georgia's environmental indicators — air, water, biodiversity, climate & energy through interactive dashboards.",
-    tech: ["React", "React Router", "Recharts", "amCharts", "Leaflet", "SCSS"],
+    tech: ["React", "React Router", "Recharts", "amcharts", "Leaflet", "SCSS"],
     github: "https://github.com/saba-bar95/environmental-statistics-portal",
     live: "https://environment.geostat.ge/",
   },
@@ -32,7 +52,7 @@ const PROJECTS = [
       "React",
       "React Router",
       "Tailwind",
-      "amCharts",
+      "amcharts",
       "Leaflet",
       "GeoJSON",
     ],
@@ -166,4 +186,5 @@ const SKILL_GROUPS = [
   { title: "Charts & Maps", items: ["Recharts", "amCharts", "React Leaflet"] },
   { title: "Tooling", items: ["Git / GitHub", "Vite", "Webpack", "Vercel"] },
   { title: "Workflow", items: ["Cursor"] },
+  { title: "Learning", items: ["TypeScript", "Node.js", "Express"] },
 ];
