@@ -1,10 +1,10 @@
 const FULLSTACK_PROJECTS = [
   {
-    name: "Mise",
-    link: "https://mise-app-hazel.vercel.app/",
-    image: "images/mise.png",
+    name: "Stockline",
+    link: "https://stockline-app-zt12.vercel.app/",
+    image: "images/stockline.png",
     thumb: "t1",
-    desc: "Multi-tenant kitchen ops — stock, recipes, production, sales, overhead, and P&L with Excel-style cost logic. Clerk auth, bilingual KA/EN.",
+    desc: "Multi-tenant ops SaaS — stock, compositions, production, sales, overhead, and P&L with clear unit-cost logic. Clerk auth, bilingual KA/EN.",
     tech: ["React", "TypeScript", "Tailwind", "Clerk", "Hono", "Neon"],
   },
   {
