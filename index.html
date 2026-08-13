@@ -2,23 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Saba Barbakadze — Frontend Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Saba Barbakadze — Web Developer</title>
     <meta
       name="description"
-      content="Frontend developer building data-rich React applications — production statistical portals, interactive dashboards, and polished web interfaces."
+      content="Web developer in Tbilisi — production statistical portals at Geostat, and fullstack apps like Stockline. React, TypeScript, Node.js."
     />
-    <meta property="og:title" content="Saba Barbakadze — Frontend Developer" />
+    <meta property="og:title" content="Saba Barbakadze — Web Developer" />
     <meta
       property="og:description"
-      content="Portfolio showcasing production statistical portals and frontend projects built with React, data visualization, and modern tooling."
+      content="Production Geostat portals and fullstack work with React, TypeScript, and Node.js. Based in Tbilisi, Georgia."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sbarbakadze.dev/" />
     <link rel="canonical" href="https://sbarbakadze.dev/" />
-    <link rel="icon" type="image/svg+xml" href="favicon-stroke.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+    <link rel="apple-touch-icon" href="favicon.svg?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" + crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap"
       rel="stylesheet"
@@ -30,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Saba Barbakadze",
-        "jobTitle": "Frontend Developer",
+        "jobTitle": "Web Developer",
         "email": "s.barbakadze95@gmail.com",
         "url": "https://sbarbakadze.dev/",
         "sameAs": ["https://github.com/saba-bar95"]
@@ -54,21 +55,25 @@
             <a href="#work">work</a>
             <a href="#contact">contact</a>
           </div>
-          <div class="nav-cta" data-scroll="contact">hire me</div>
+          <button type="button" class="nav-cta" data-scroll="contact">
+            get in touch
+          </button>
         </div>
       </nav>
 
       <section id="home" class="section">
         <h1>turning raw <br />data into interfaces<br />that <em>click</em></h1>
         <div class="hero-actions">
-          <div class="btn-primary" data-scroll="work">view my work</div>
+          <div class="btn-primary" data-scroll="work" role="button" tabindex="0">
+            view my work
+          </div>
         </div>
         <div class="scroll-arrow" data-scroll="about">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path
               d="M7 1v12M1 7l6 6 6-6"
-              stroke="#ffffff40"
-              stroke-width="1"
+              stroke="#c8f53b"
+              stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
@@ -81,113 +86,44 @@
         <div class="section-label">01 — about</div>
         <div class="about-grid">
           <div>
-            <h2>about<br /><em>me</em></h2>
+            <h2>about <em>me</em></h2>
             <p class="about-bio">
-              <span class="bio-hl">Frontend developer</span> focused on building
-              <span class="bio-em">clean</span>,
-              <span class="bio-em">performant</span>, and
-              <span class="bio-em">user-focused</span> web applications. Works
-              primarily with <span class="bio-hl">React</span>,
-              <span class="bio-hl">JavaScript</span>, and
-              <span class="bio-hl">HTML/CSS</span> to turn complex data into
-              clear digital experiences.
+              <span class="bio-hl">Web developer</span> based in Tbilisi,
+              Georgia.
+              Economics graduate with prior experience in manufacturing finance
+              and operations — accounting, financial reporting, official
+              declarations, and inventory &amp; purchasing — before moving into
+              software development.
             </p>
             <p class="about-bio">
-              Since September 2024, serves as a frontend developer at the
+              The foundation is
+              <span class="bio-hl">JavaScript</span>,
+              <span class="bio-hl">HTML</span>, and
+              <span class="bio-hl">CSS</span>. Early learning projects still on
+              this site — calculators, games, weather apps, todos — were how
+              those fundamentals were locked in before frameworks.
+            </p>
+            <p class="about-bio">
+              Next came
+              <span class="bio-hl">React</span>: mostly SPAs with
+              <span class="bio-hl">React Router</span>,
+              <span class="bio-hl">Context API</span> for state, lazy loading,
+              and other performance work. Since September 2024 that stack is
+              day-to-day work as a frontend developer at the
               <a
                 class="bio-link"
                 href="https://www.geostat.ge/ka"
                 target="_blank"
                 rel="noopener noreferrer"
                 >National Statistics Office of Georgia</a
-              >, building interactive statistical portals using
-              <span class="bio-hl">React SPAs</span> — fully bilingual in
-              <span class="bio-hl">English</span> and
-              <span class="bio-hl">Georgian</span>. Uses advanced patterns like
-              <a
-                class="bio-link"
-                href="https://reactrouter.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >React Router</a
               >
-              and
-              <a
-                class="bio-link"
-                href="https://react.dev/learn/passing-data-deeply-with-context"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Context API</a
-              >
-              to build data-rich, navigable interfaces.
+              — bilingual EN/KA portals with charts, maps, and dashboards live
+              on geostat.ge (environment, demographics, disability, energy,
+              census, interactive GIS).
             </p>
             <p class="about-bio">
-              Core stack includes
-              <a
-                class="bio-link"
-                href="https://vite.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Vite</a
-              >,
-              <a
-                class="bio-link"
-                href="https://vercel.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Vercel</a
-              >, <span class="bio-hl">Git/GitHub</span>, and modern styling
-              tools such as
-              <a
-                class="bio-link"
-                href="https://tailwindcss.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Tailwind CSS</a
-              >,
-              <a
-                class="bio-link"
-                href="https://sass-lang.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >SCSS</a
-              >, and
-              <a
-                class="bio-link"
-                href="https://styled-components.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >styled-components</a
-              >.
-            </p>
-            <p class="about-bio">
-              Focus areas include data visualization with
-              <a
-                class="bio-link"
-                href="https://recharts.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Recharts</a
-              >,
-              <a
-                class="bio-link"
-                href="https://www.amcharts.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >amCharts</a
-              >, and
-              <a
-                class="bio-link"
-                href="https://react-leaflet.js.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >React Leaflet</a
-              >. Transforms complex financial and statistical data into
-              <span class="bio-em">intuitive</span>,
-              <span class="bio-em">actionable insights</span>.
-            </p>
-            <p class="about-bio">
-              Uses
+              Recently expanding into backend development to ship apps end to
+              end.
               <a
                 class="bio-link"
                 href="https://cursor.com/"
@@ -195,33 +131,16 @@
                 rel="noopener noreferrer"
                 >Cursor</a
               >
-              as an AI pair programmer to move faster through debugging,
-              refactors, and feature exploration — with architecture and
-              production code kept firmly in human hands. Currently expanding
-              into
-              <a
-                class="bio-link"
-                href="https://www.typescriptlang.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >TypeScript</a
-              >,
-              <a
-                class="bio-link"
-                href="https://nodejs.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Node.js</a
-              >, and
-              <a
-                class="bio-link"
-                href="https://expressjs.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Express</a
-              >
-              through hands-on fullstack projects. Below are projects from early
-              experiments to production dashboards.
+              is a core part of that workflow — used to build products from
+              scratch (architecture, features, debugging) as an AI pair
+              programmer.
+              <span class="bio-hl">Mini Message Board</span> (Express + EJS) is a
+              learning project;
+              <span class="bio-hl">Stockline</span> is a multi-tenant
+              production-ops product for manufacturers (materials → BOM →
+              production → sales → P&amp;L), shipped with Clerk, Neon Postgres,
+              Drizzle, Hono, Railway, and Vercel. Manufacturing finance
+              experience still shapes how those product problems get framed.
             </p>
           </div>
           <div>
@@ -236,7 +155,8 @@
           aria-label="Show skills"
           aria-expanded="false"
         >
-          ›
+          <span class="about-toggle-label">skills &amp; tools</span>
+          <span class="about-toggle-arrow" aria-hidden="true">›</span>
         </button>
       </section>
 
@@ -247,10 +167,11 @@
 
       <section id="contact" class="section">
         <div class="section-label">03 — contact</div>
-        <h2>looking for<br />the right next<br /><em>step</em></h2>
+        <h2>let's talk<br />about the next<br /><em>build</em></h2>
         <p class="contact-sub">
-          where I can face bigger challenges, keep growing, and contribute to
-          something worth building.
+          Available for full-time roles and collaborations that make things
+          better for people — somewhere I can give my best and keep growing
+          professionally.
         </p>
         <a class="contact-email" href="mailto:s.barbakadze95@gmail.com"
           >s.barbakadze95@gmail.com</a
