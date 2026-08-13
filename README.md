@@ -1,24 +1,29 @@
 # Portfolio
 
-Personal portfolio for **Saba Barbakadze** — frontend developer focused on data-rich React applications and production statistical portals.
+Personal portfolio for **Saba Barbakadze** — web developer. Production statistical portals at Geostat, plus fullstack work such as Stockline.
 
 **Live site:** [sbarbakadze.dev](https://sbarbakadze.dev/)
 
 ## Structure
 
 ```
-index.html    — page markup (sections & about copy)
-data.js       — projects and skills data
-main.js       — rendering, scroll, animations, interactions
-styles.css    — layout and visual styles
-images/       — project screenshot thumbnails
+index.html                     — page markup (sections & about copy)
+data.js                        — projects and skills data
+main.js                        — rendering, scroll, animations, interactions
+styles.css                     — layout and visual styles
+images/                        — project screenshot thumbnails
+favicon.svg                    — site icon
+cv.html                        — one-page CV (source)
+scripts/generate-cv-pdf.mjs    — prints cv.html to PDF
+SabaBarbakadze.pdf             — generated CV
 ```
 
 ## Highlights
 
-- Production portals for Geostat (environment, disability, demographics, energy, census, and more)
-- Bilingual dashboards, charts, maps, and accessible UI patterns
-- Single-page portfolio with scroll-snap sections, particle background, and responsive layout
+- Production portals for Geostat (environment, disability, demographics, energy, census, interactive GIS)
+- Stockline — multi-tenant manufacturing ops (materials → BOM → production → sales → P&L)
+- Bilingual EN/KA dashboards, charts, maps, and accessible UI patterns
+- Single-page site with scroll-snap sections, about/skills toggle, and a layout that holds from phone to desktop
 
 ## Tech stack
 
@@ -28,7 +33,7 @@ images/       — project screenshot thumbnails
 
 ## Project assets
 
-Add a new entry to `PROJECTS` in `data.js`, place its screenshot in `images/`, and reload — cards render automatically.
+Add a new entry to `PROJECTS` in `data.js`, place its screenshot in `images/`, and reload — cards render automatically. Set `hidden: true` to keep a project in data without showing it on the grid.
 
 ## CV (PDF)
 
@@ -39,7 +44,7 @@ npm install puppeteer@23.11.1 --no-save
 node scripts/generate-cv-pdf.mjs
 ```
 
-Output: `../SabaBarbakadze.pdf` on your Desktop.
+Output: `SabaBarbakadze.pdf` in this folder. Pass a path as the first argument to write somewhere else.
 
 ## Contact
 
