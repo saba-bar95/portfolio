@@ -6,17 +6,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Source+Sans+3:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #0a0a0a;
-        --muted: #444;
-        --accent: #5a7a12;
-        --rule: #ddd;
-        --head: "Source Sans 3", "Segoe UI", Arial, sans-serif;
-        --body: "DM Sans", "Segoe UI", Arial, sans-serif;
+        --bg: #0a0a0a;
+        --panel: #111311;
+        --ink: #f0ede8;
+        --muted: #9aa094;
+        --lime: #c8f53b;
+        --line: #ffffff14;
+        --head: "Syne", "Segoe UI", sans-serif;
+        --label: "Outfit", "Segoe UI", sans-serif;
+        --body: "DM Sans", "Segoe UI", sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -25,65 +28,99 @@
       }
       @page {
         size: A4;
-        margin: 11mm 13mm;
+        margin: 0;
       }
       body {
         font-family: var(--body);
-        font-size: 9.75pt;
-        line-height: 1.38;
-        color: var(--ink);
-        max-width: 210mm;
-        margin: 0 auto;
-        padding: 11mm 13mm;
-      }
-      header {
-        border-bottom: 2px solid var(--ink);
-        padding-bottom: 8px;
-        margin-bottom: 10px;
-      }
-      h1 {
-        font-family: var(--head);
-        font-size: 22pt;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.1;
-      }
-      .title {
-        font-family: var(--head);
-        font-size: 10.5pt;
-        color: var(--accent);
-        font-weight: 600;
-        margin-top: 3px;
-      }
-      .contact {
-        margin-top: 6px;
         font-size: 9pt;
-        color: var(--muted);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px 14px;
+        line-height: 1.4;
+        color: var(--ink);
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        margin: 0 auto;
+        background: var(--bg);
       }
-      .contact a {
+      .page {
+        display: grid;
+        grid-template-columns: 62mm 1fr;
+        height: 297mm;
+        overflow: hidden;
+      }
+      .rail {
+        background: #0e100c;
+        border-right: 1px solid var(--line);
+        padding: 14mm 8mm 12mm;
+      }
+      .rail h2 {
+        font-family: var(--label);
+        font-size: 11pt;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        color: var(--lime);
+        margin: 14px 0 6px;
+      }
+      .rail h2:first-child {
+        margin-top: 0;
+      }
+      .contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 8pt;
+        color: var(--muted);
+      }
+      .contact-list a {
         color: var(--ink);
         text-decoration: none;
       }
-      h2 {
-        font-family: var(--head);
-        font-size: 9pt;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin: 9px 0 5px;
-        padding-bottom: 3px;
-        border-bottom: 1px solid var(--rule);
+      .main {
+        padding: 12mm 11mm 11mm 10mm;
       }
-      p {
+      h1 {
+        font-family: var(--head);
+        font-size: 18pt;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      h1 span {
+        color: var(--lime);
+        font-family: var(--body);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 16pt;
+      }
+      .role {
+        margin-top: 7px;
+        font-size: 10pt;
+        color: var(--lime);
+        letter-spacing: 0.04em;
+      }
+      .lede {
+        margin-top: 9px;
         color: var(--muted);
-        text-align: justify;
+        font-size: 9.2pt;
+        line-height: 1.5;
+        max-width: 124mm;
+      }
+      .block {
+        margin-top: 9px;
+      }
+      .block h2 {
+        font-family: var(--label);
+        font-size: 11pt;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        color: var(--lime);
+        margin-bottom: 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #c8f53b33;
       }
       .job {
-        margin-bottom: 8px;
+        margin-bottom: 9px;
       }
       .job-head {
         display: flex;
@@ -93,194 +130,311 @@
       }
       .job-head strong {
         font-size: 10pt;
-        color: var(--ink);
+        font-weight: 600;
       }
-      .job-head span,
-      .edu-date {
-        font-size: 9pt;
-        color: var(--muted);
+      .when {
+        font-size: 7.6pt;
+        color: var(--lime);
+        letter-spacing: 0.04em;
         white-space: nowrap;
       }
       .org {
-        font-size: 9pt;
+        font-size: 8pt;
         color: var(--muted);
-        margin-bottom: 4px;
+        margin: 1px 0 4px;
       }
       ul {
-        margin-left: 13px;
-        color: var(--muted);
+        margin-left: 12px;
+        color: #c5c3bc;
       }
       li {
         margin-bottom: 2px;
       }
-      .projects {
-        font-size: 9.5pt;
-        color: var(--muted);
+      .job-note {
+        margin-top: 3px;
+        font-size: 8.2pt;
+        color: #9aa094;
+        line-height: 1.45;
       }
-      .projects a {
+      .work-item {
+        margin-bottom: 7px;
+      }
+      .work-item strong {
         color: var(--ink);
-        text-decoration: none;
       }
-      .skills-grid {
+      .work-item p {
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .skills-groups {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 5px 18px;
-        font-size: 9pt;
+        column-gap: 8mm;
+        row-gap: 5px;
+        width: 100%;
       }
-      .skills-grid dt {
-        font-weight: 500;
-        color: var(--ink);
+      .skill-group {
+        min-width: 0;
       }
-      .skills-grid dd {
-        color: var(--muted);
-        margin: 0;
+      .skills-groups > .skill-group:nth-child(even) {
+        text-align: right;
       }
-      .edu-row {
+      .skills-groups > .skill-group:nth-child(even) .skill-chips {
+        justify-content: flex-end;
+      }
+      .skill-group-title {
+        font-size: 7pt;
+        color: #ffffff50;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .skill-chips {
+        display: flex;
+        gap: 3px;
+        flex-wrap: wrap;
+      }
+      .skill-chip {
+        font-size: 7.2pt;
+        color: #d8d6d0;
+        border: 0.5px solid #ffffff22;
+        padding: 2px 7px;
+        border-radius: 100px;
+        white-space: nowrap;
+      }
+      .edu {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 8px;
-      }
-      .edu-block {
         margin-bottom: 6px;
       }
-      .edu-block strong {
-        font-size: 9.5pt;
-        color: var(--ink);
+      .edu-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
       }
-      .edu-block .org {
-        margin-bottom: 0;
+      .edu span {
+        color: var(--muted);
+        white-space: nowrap;
+        font-size: 8pt;
+      }
+      .edu .org {
+        margin: 1px 0 0;
       }
       @media print {
         body {
-          padding: 0;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
         }
       }
     </style>
   </head>
   <body>
-    <header>
-      <h1>Saba Barbakadze</h1>
-      <div class="title">Frontend Developer</div>
-      <div class="contact">
-        <span>+995 551 104 483</span>
-        <a href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
-        <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
-        <a href="https://github.com/saba-bar95">github.com/saba-bar95</a>
-      </div>
-    </header>
-
-    <section>
-      <h2>Profile</h2>
-      <p>
-        Frontend developer focused on data-rich React applications and production
-        statistical portals. Builds bilingual (English / Georgian) SPAs that turn
-        complex public data into clear dashboards with charts, maps, and accessible
-        UX. Currently expanding into TypeScript, Node.js, and Express through
-        hands-on fullstack projects. Economics graduate and former accountant;
-        brings structured thinking and attention to detail to every release. Open
-        to new opportunities with meaningful product impact.
-      </p>
-    </section>
-
-    <section>
-      <h2>Work Experience</h2>
-      <div class="job">
-        <div class="job-head">
-          <strong>Frontend Developer</strong>
-          <span>Sep 2024 – Present</span>
+    <div class="page">
+      <aside class="rail">
+        <h2>Contact</h2>
+        <div class="contact-list">
+          <span>+995 551 104 483</span>
+          <a href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
         </div>
-        <div class="org">
-          National Statistics Office of Georgia (Geostat) · Tbilisi, Georgia
-        </div>
-        <ul>
-          <li>
-            Develop and maintain production statistical portals as React SPAs —
-            environment, demographics, disability, energy, census, and interactive
-            GIS map.
-          </li>
-          <li>
-            Deliver fully bilingual interfaces with React Router, Context API, and
-            REST API integration.
-          </li>
-          <li>
-            Build data visualizations with Recharts, amCharts, and React Leaflet;
-            present complex indicators in usable, navigable layouts.
-          </li>
-          <li>
-            Use Vite for builds, Vercel for staging, and Git/GitHub for version
-            control; production deployments on geostat.ge domains.
-          </li>
-          <li>
-            Work with Cursor as an AI pair programmer to accelerate debugging and
-            refactors while owning architecture and production quality.
-          </li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-head">
-          <strong>Accountant</strong>
-          <span>Nov 2019 – Nov 2022</span>
-        </div>
-        <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
-        <ul>
-          <li>Managed bookkeeping, monthly reporting, and tax filings.</li>
-          <li>
-            Built habits of accuracy and structured workflows that support reliable
-            software delivery.
-          </li>
-        </ul>
-      </div>
-    </section>
 
-    <section>
-      <h2>Selected Projects</h2>
-      <p class="projects">
-        <strong>Production (Geostat):</strong> Environmental · Demographic ·
-        Disability · Interactive Map · Energy · Census 2024 —
-        live on geostat.ge.
-        <strong>Fullstack:</strong> Stockline (ops SaaS) · Mini Message Board
-        (Express + EJS). Portfolio:
-        <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
-      </p>
-    </section>
-
-    <section>
-      <h2>Skills</h2>
-      <dl class="skills-grid">
-        <dt>Frontend</dt>
-        <dd>HTML, CSS, JavaScript, React, React Router, Context API</dd>
-        <dt>Styling</dt>
-        <dd>Tailwind CSS, SCSS, styled-components</dd>
-        <dt>Charts &amp; Maps</dt>
-        <dd>Recharts, amCharts, React Leaflet, GeoJSON</dd>
-        <dt>Tooling</dt>
-        <dd>Vite, Webpack, Vercel, Git, GitHub</dd>
-        <dt>i18n</dt>
-        <dd>i18next (bilingual EN / KA)</dd>
-        <dt>Workflow</dt>
-        <dd>Cursor (AI-assisted development)</dd>
-        <dt>Learning</dt>
-        <dd>TypeScript, Node.js, Express</dd>
-      </dl>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <div class="edu-block">
-        <div class="edu-row">
-          <strong>Master's — Economics</strong>
-          <span class="edu-date">2017 – 2019</span>
+        <h2>GitHub</h2>
+        <div class="contact-list">
+          <a href="https://github.com/saba-bar95">github.com/saba-bar95</a>
         </div>
-        <div class="org">Tbilisi State University</div>
-      </div>
-      <div class="edu-block">
-        <div class="edu-row">
-          <strong>Bachelor's — Economics</strong>
-          <span class="edu-date">2013 – 2017</span>
+
+        <h2>Portfolio</h2>
+        <div class="contact-list">
+          <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
         </div>
-        <div class="org">Tbilisi State University</div>
-      </div>
-    </section>
+      </aside>
+
+      <main class="main">
+        <h1>Saba<br />Barbakadze</h1>
+        <div class="role">Web Developer · Tbilisi, Georgia</div>
+        <p class="lede">
+          Ships production React SPAs for the National Statistics Office of
+          Georgia, and fullstack products such as Stockline. Builds from scratch
+          with Cursor as an AI pair programmer. Available for work that makes
+          things better for people — somewhere I can give my best and keep
+          growing professionally.
+        </p>
+
+        <section class="block">
+          <h2>Experience</h2>
+          <div class="job">
+            <div class="job-head">
+              <strong>Frontend Developer</strong>
+              <span class="when">Sep 2024 — Present</span>
+            </div>
+            <div class="org">
+              National Statistics Office of Georgia (Geostat) · Tbilisi
+            </div>
+            <ul>
+              <li>
+                Builds and ships production bilingual EN/KA React portals on
+                geostat.ge — environment, demographics, disability, energy,
+                census, and interactive GIS.
+              </li>
+            </ul>
+            <p class="job-note">
+              Day-to-day on those products: React Router, Context API, and lazy
+              loading; charts and maps with Recharts, amCharts, and Leaflet.
+              Shipped with Vite, Vercel, and GitHub.
+            </p>
+          </div>
+          <div class="job">
+            <div class="job-head">
+              <strong>Accountant &amp; Operations</strong>
+              <span class="when">Nov 2019 — Nov 2022</span>
+            </div>
+            <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
+            <ul>
+              <li>
+                Finance and day-to-day operations in a small manufacturer —
+                accounting, financial reporting, official declarations,
+                inventory, and purchasing.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Selected work</h2>
+          <div class="work-item">
+            <strong>Geostat portals</strong>
+            <p>
+              Environmental, Demographic, Disability, Interactive Map, Energy,
+              and Census 2024 — bilingual EN/KA dashboards, charts, and maps
+              live on geostat.ge.
+            </p>
+          </div>
+          <div class="work-item">
+            <strong>Stockline</strong>
+            <p>
+              Active fullstack learning — multi-tenant manufacturing ops
+              (materials → BOM → production → sales → P&amp;L). Neon Postgres,
+              Clerk auth, Drizzle ORM, Hono, Railway for the API, Vercel for the
+              frontend.
+            </p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Skills &amp; tools</h2>
+          <div class="skills-groups">
+            <div class="skill-group">
+              <div class="skill-group-title">Languages</div>
+              <div class="skill-chips">
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">TypeScript</span>
+                <span class="skill-chip">HTML / CSS</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Frontend</div>
+              <div class="skill-chips">
+                <span class="skill-chip">React</span>
+                <span class="skill-chip">i18next</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Backend</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Node.js</span>
+                <span class="skill-chip">Express</span>
+                <span class="skill-chip">Hono</span>
+                <span class="skill-chip">EJS</span>
+                <span class="skill-chip">REST APIs</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Routing &amp; State</div>
+              <div class="skill-chips">
+                <span class="skill-chip">React Router</span>
+                <span class="skill-chip">Context API</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Styling</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Tailwind CSS</span>
+                <span class="skill-chip">Pico CSS</span>
+                <span class="skill-chip">SCSS</span>
+                <span class="skill-chip">styled-components</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Charts &amp; Maps</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Recharts</span>
+                <span class="skill-chip">amCharts</span>
+                <span class="skill-chip">React Leaflet</span>
+                <span class="skill-chip">GeoJSON</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Databases &amp; Auth</div>
+              <div class="skill-chips">
+                <span class="skill-chip">PostgreSQL</span>
+                <span class="skill-chip">Neon</span>
+                <span class="skill-chip">Clerk</span>
+                <span class="skill-chip">Drizzle ORM</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Build</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Vite</span>
+                <span class="skill-chip">Webpack</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Version Control</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Git</span>
+                <span class="skill-chip">GitHub</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Workflow</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Cursor</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Deploy</div>
+              <div class="skill-chips">
+                <span class="skill-chip">Vercel</span>
+                <span class="skill-chip">Railway</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Education</h2>
+          <div class="edu">
+            <div class="edu-meta">
+              <strong>Master's — Economics</strong>
+              <div class="org">
+                Ivane Javakhishvili Tbilisi State University
+              </div>
+            </div>
+            <span>2017–2019</span>
+          </div>
+          <div class="edu">
+            <div class="edu-meta">
+              <strong>Bachelor's — Economics</strong>
+              <div class="org">
+                Ivane Javakhishvili Tbilisi State University
+              </div>
+            </div>
+            <span>2013–2017</span>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>
