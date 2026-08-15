@@ -15,13 +15,14 @@ images/                        — project screenshot thumbnails
 favicon.svg                    — site icon
 cv.html                        — one-page CV (source)
 scripts/generate-cv-pdf.mjs    — prints cv.html to PDF
-SabaBarbakadze.pdf             — generated CV
 ```
+
+The generated CV (`SabaBarbakadze.pdf`) is local only — not in this repo.
 
 ## Highlights
 
-- Production portals for Geostat (environment, disability, demographics, energy, census, interactive GIS)
-- Stockline — multi-tenant manufacturing ops (materials → BOM → production → sales → P&L)
+- Core work on the public grid: Stockline and selected Geostat portals (environment, disability, demographics, interactive GIS, energy)
+- Early Odin Project / learning apps stay in `data.js` with `hidden: true`; they are public on GitHub, not on the grid
 - Bilingual EN/KA dashboards, charts, maps, and accessible UI patterns
 - Single-page site with scroll-snap sections, about/skills toggle, and a layout that holds from phone to desktop
 
@@ -37,7 +38,7 @@ Add a new entry to `PROJECTS` in `data.js`, place its screenshot in `images/`, a
 
 ## CV (PDF)
 
-Source: `cv.html` — edit content there, then regenerate the PDF:
+Source: `cv.html`. Generate a local PDF (gitignored):
 
 ```bash
 npm install puppeteer@23.11.1 --no-save
