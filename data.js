@@ -6,7 +6,6 @@ const PROJECTS = [
     thumb: "t1",
     desc: "Multi-tenant production ops for manufacturers — materials → BOM → production → sales → P&L. Bilingual EN/KA.",
     tech: ["React", "TypeScript", "Hono", "Clerk", "Neon", "Tailwind"],
-    github: "https://github.com/saba-bar95/stockline",
   },
   {
     name: "Mini Message Board",
