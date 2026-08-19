@@ -21,7 +21,7 @@ The generated CV (`SabaBarbakadze.pdf`) is local only — not in this repo.
 
 ## Highlights
 
-- Core work on the public grid: Stockline and selected Geostat portals (environment, disability, demographics, interactive GIS, energy)
+- Core work on the public grid: [Stockline](https://github.com/saba-bar95/stockline) and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
 - Early Odin Project / learning apps stay in `data.js` with `hidden: true`; they are public on GitHub, not on the grid
 - Bilingual EN/KA dashboards, charts, maps, and accessible UI patterns
 - Single-page site with scroll-snap sections, about/skills toggle, and a layout that holds from phone to desktop
