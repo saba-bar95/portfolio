@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "Personal portfolio for Saba Barbakadze — web developer. Production statistical portals at Geostat, plus fullstack work such as Stockline.",
+  "description": "Personal portfolio for Saba Barbakadze — web developer. Production statistical portals at Geostat, plus fullstack work such as Costi.",
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
