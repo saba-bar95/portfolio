@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/favicon.svg",
+      "headers": [
+        {
+          "key": "X-Demo",
+          "value": "hi-bot"
+        }
+      ]
+    }
+  ]
+}
