@@ -431,6 +431,7 @@ img {
   height: auto;
   min-height: 100vh;
   min-height: 100dvh;
+  justify-content: flex-start;
   overflow: visible;
   overflow-x: clip;
   padding-bottom: 60px;
@@ -446,6 +447,12 @@ img {
   min-width: 0;
   overflow-x: clip;
 }
+#about .about-grid > div:nth-child(1),
+#about .about-grid > div:nth-child(2) {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+}
 #about .about-grid > div:nth-child(1) {
   max-width: 720px;
   width: 100%;
@@ -455,14 +462,10 @@ img {
     transform 0.4s ease;
 }
 #about .about-grid > div:nth-child(2) {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  justify-self: center;
+  justify-self: start;
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;
@@ -474,11 +477,8 @@ img {
   opacity: 0;
   transform: translateY(-16px);
   pointer-events: none;
-  height: 0;
-  overflow: hidden;
 }
 #about .about-grid.show-skills > div:nth-child(2) {
-  position: relative;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -800,6 +800,10 @@ img {
 
 /* ── Contact ── */
 #contact {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
   align-items: center;
   text-align: center;
 }
@@ -1137,12 +1141,14 @@ img {
     justify-content: flex-start;
   }
   .nav-inner {
-    padding: 20px 24px;
-    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    padding: 14px 24px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
     padding-left: calc(24px + env(safe-area-inset-left, 0px));
     padding-right: calc(24px + env(safe-area-inset-right, 0px));
-    flex-direction: column;
-    gap: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
     text-align: center;
   }
   .nav-links {
@@ -1156,8 +1162,8 @@ img {
     font-size: 16px;
   }
   .section {
-    padding: 112px 24px 32px;
-    padding-top: calc(112px + env(safe-area-inset-top, 0px));
+    padding: 88px 24px 32px;
+    padding-top: calc(88px + env(safe-area-inset-top, 0px));
     padding-left: calc(24px + env(safe-area-inset-left, 0px));
     padding-right: calc(24px + env(safe-area-inset-right, 0px));
     padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
@@ -1175,6 +1181,28 @@ img {
     line-height: 1.6;
     margin-bottom: 12px;
   }
+  #about .section-label {
+    margin-bottom: 16px;
+  }
+  #about .about-grid > div:nth-child(1),
+  #about .about-grid > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #about .about-grid > div:nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  #about .about-grid.show-skills > div:nth-child(1) {
+    height: 0;
+    overflow: hidden;
+    transform: none;
+  }
+  #about .about-grid.show-skills > div:nth-child(2) {
+    position: relative;
+  }
   #work .projects-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1183,7 +1211,7 @@ img {
   }
   .about-toggle {
     min-height: 36px;
-    margin-top: 24px;
+    margin-top: 20px;
     padding: 7px 14px 7px 16px;
     font-size: 11px;
   }
@@ -1204,6 +1232,27 @@ img {
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
 }
+@media (max-height: 540px) {
+  #about .about-grid > div:nth-child(1),
+  #about .about-grid > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #about .about-grid > div:nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  #about .about-grid.show-skills > div:nth-child(1) {
+    height: 0;
+    overflow: hidden;
+    transform: none;
+  }
+  #about .about-grid.show-skills > div:nth-child(2) {
+    position: relative;
+  }
+}
 @media (max-width: 560px) {
   #work .projects-grid {
     grid-template-columns: 1fr;
@@ -1211,8 +1260,8 @@ img {
 }
 @media (max-width: 480px) {
   .nav-inner {
-    padding: 16px 20px;
-    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding: 12px 20px;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
     padding-left: calc(20px + env(safe-area-inset-left, 0px));
     padding-right: calc(20px + env(safe-area-inset-right, 0px));
   }
@@ -1226,8 +1275,8 @@ img {
     font-size: 11px;
   }
   .section {
-    padding: 104px 20px 24px;
-    padding-top: calc(104px + env(safe-area-inset-top, 0px));
+    padding: 84px 20px 24px;
+    padding-top: calc(84px + env(safe-area-inset-top, 0px));
     padding-left: calc(20px + env(safe-area-inset-left, 0px));
     padding-right: calc(20px + env(safe-area-inset-right, 0px));
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -1256,9 +1305,12 @@ img {
   }
   .about-toggle {
     min-height: 34px;
-    margin-top: 20px;
+    margin-top: 16px;
     padding: 6px 12px 6px 14px;
     font-size: 10px;
+  }
+  #about .about-toggle {
+    margin-top: 16px;
   }
   .contact-email {
     font-size: 16px;

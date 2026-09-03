@@ -189,7 +189,7 @@
         }
       });
     },
-    { threshold: 0.1 },
+    { root: document.querySelector(".pf"), threshold: 0.1 },
   );
   cards.forEach((card) => observer.observe(card));
 })();
@@ -354,7 +354,7 @@
     }
   });
   const interactives = document.querySelectorAll(
-    "a, .nav-cta, .btn-primary, .btn-ghost, .scroll-arrow, .proj-card, .skill-chip, .hero-badge, .contact-link, .contact-email",
+    "a, .nav-cta, .btn-primary, .btn-ghost, .scroll-arrow, .about-toggle, .proj-card, .skill-chip, .hero-badge, .contact-link, .contact-email",
   );
   interactives.forEach((el) => {
     el.addEventListener("mouseenter", () => {
