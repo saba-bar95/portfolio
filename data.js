@@ -6,7 +6,6 @@ const PROJECTS = [
     thumb: "t1",
     desc: "Multi-tenant ops for makers — stock, compositions, production, sales, payroll, expenses, and P&L. Bilingual EN/KA.",
     tech: ["React", "TypeScript", "Hono", "Clerk", "Neon", "Tailwind"],
-    github: "https://github.com/saba-bar95/costi",
   },
   {
     name: "Mini Message Board",
