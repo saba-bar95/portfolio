@@ -19,23 +19,17 @@
     const id = slug(p.name);
     const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
     const href = primaryHref(p);
-    const live = p.live
-      ? `<a class="link" href="${p.live}"${ext}>Live</a>`
-      : `<a class="link" href="${p.link}"${ext}>Live</a>`;
-    const github = p.github
-      ? `<a class="link" href="${p.github}"${ext}>GitHub</a>`
+    const links = p.github
+      ? `<div class="proj-links"><a class="link" href="${p.github}"${ext}>GitHub</a></div>`
       : "";
     return `<article class="proj-plate project-plate" id="${id}">
       <a href="${href}"${ext}>
-        <img src="${p.image}" alt="${p.imgAlt || p.name}" width="3200" height="1800" ${loading} decoding="async" />
+        <img src="${p.image}" alt="${p.imgAlt || p.name}" width="1600" height="900" ${loading} decoding="async" />
       </a>
       <div class="proj-name">${p.name}</div>
       <p class="proj-caption">${p.desc}</p>
       <p class="proj-tech">${p.tech.join(" · ")}</p>
-      <div class="proj-links">
-        ${github}
-        ${live}
-      </div>
+      ${links}
     </article>`;
   }
 
@@ -130,7 +124,11 @@
           staggerPlates(featuredPane);
           io.disconnect();
         },
-        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+        {
+          root: document.querySelector(".page"),
+          threshold: 0.12,
+          rootMargin: "0px 0px -6% 0px",
+        },
       );
       io.observe(featuredPane);
     }
@@ -146,7 +144,9 @@
     if (!page || !work) return;
     const headerH =
       parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--header-h",
+        ),
       ) || 72;
     const top = Math.max(
       0,
@@ -228,7 +228,9 @@
   if (!mark || !scroller) return;
   mark.addEventListener("click", (e) => {
     e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     scroller.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     if (location.hash) {
       history.replaceState(null, "", location.pathname + location.search);
@@ -267,7 +269,9 @@
   function headerH() {
     return (
       parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--header-h",
+        ),
       ) || 72
     );
   }
@@ -334,7 +338,9 @@
   function showAll() {
     header && header.classList.add("is-in");
     heroCopy && heroCopy.classList.add("is-in");
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+    document
+      .querySelectorAll(".reveal")
+      .forEach((el) => el.classList.add("is-in"));
   }
 
   function observeLater() {
@@ -388,6 +394,7 @@
     });
   }
 
+  const page = document.querySelector(".page");
   const ratios = new Map();
   const io = new IntersectionObserver(
     (entries) => {
@@ -403,7 +410,7 @@
           bestId = id;
         }
       });
-      // Hero / home has no nav item — clear underline
+      // Hero / home has no nav item - clear underline
       if (bestId === "home" || bestRatio < 0.08) {
         setActive("");
         return;
@@ -411,6 +418,7 @@
       setActive(bestId);
     },
     {
+      root: page,
       threshold: [0, 0.15, 0.35, 0.55, 0.75, 1],
       rootMargin: "-20% 0px -35% 0px",
     },
