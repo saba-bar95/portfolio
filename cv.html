@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Saba Barbakadze — CV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saba Barbakadze - CV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,12 +17,26 @@
         --muted: #5c564c;
         --copper: #9d3414;
         --verdigris: #1f6f62;
-        --plate: #f7f3ea;
         --rule: rgba(22, 20, 16, 0.14);
         --serif: "Fraunces", "Times New Roman", serif;
         --sans: "Schibsted Grotesk", system-ui, sans-serif;
-        --about: "Plus Jakarta Sans", "Schibsted Grotesk", system-ui, sans-serif;
+        --about:
+          "Plus Jakarta Sans", "Schibsted Grotesk", system-ui, sans-serif;
         --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+        --page-w: 210mm;
+        --page-h: 297mm;
+        --pad-x: 14mm;
+        --pad-y-top: 12mm;
+        --pad-y-bottom: 11mm;
+        --gap-main: 8mm;
+        --gap-block: 5.5mm;
+        --text: 9pt;
+        --lede: 9.2pt;
+        --section: 12pt;
+        --job: 10pt;
+        --meta: 7.6pt;
+        --label: 7pt;
       }
 
       * {
@@ -37,25 +52,33 @@
 
       body {
         font-family: var(--about);
-        font-size: 9pt;
+        font-size: var(--text);
         font-weight: 400;
         line-height: 1.45;
         color: var(--ink);
-        width: 210mm;
-        height: 297mm;
-        overflow: hidden;
-        margin: 0 auto;
-        background: var(--paper);
+        background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .page {
         position: relative;
-        height: 297mm;
-        padding: 12mm 14mm 11mm;
+        width: var(--page-w);
+        min-height: var(--page-h);
+        margin: 0 auto;
+        padding: var(--pad-y-top) var(--pad-x) var(--pad-y-bottom);
         overflow: hidden;
         background:
-          radial-gradient(ellipse 70% 45% at 8% 0%, rgba(157, 52, 20, 0.07), transparent 65%),
-          radial-gradient(ellipse 55% 40% at 100% 100%, rgba(31, 111, 98, 0.06), transparent 70%),
+          radial-gradient(
+            ellipse 70% 45% at 8% 0%,
+            rgba(157, 52, 20, 0.07),
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 55% 40% at 100% 100%,
+            rgba(31, 111, 98, 0.06),
+            transparent 70%
+          ),
           var(--paper);
       }
 
@@ -68,25 +91,39 @@
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
 
+      .page > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      a {
+        color: var(--copper);
+        text-decoration: none;
+      }
+
       .top {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
+        align-items: flex-start;
         gap: 12mm;
-        padding-bottom: 7mm;
+        padding-bottom: 6mm;
         border-bottom: 1px solid var(--rule);
       }
 
       .identity {
         min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2.2mm;
       }
 
       .wordmark {
         font-family: var(--mono);
-        font-size: 11.5pt;
+        font-size: 13pt;
         font-weight: 500;
         letter-spacing: 0.02em;
         color: var(--ink);
+        line-height: 1.1;
       }
 
       .wordmark-dot {
@@ -94,53 +131,49 @@
         font-weight: 700;
       }
 
-      .role {
-        margin-top: 3mm;
-        font-family: var(--serif);
-        font-optical-sizing: auto;
-        font-variation-settings: "opsz" 144;
-        font-size: 16pt;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.05;
-        color: var(--ink);
-      }
-
-      .role em {
-        font-style: italic;
-        color: var(--copper);
-      }
-
-      .place {
-        margin-top: 2mm;
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 2.2mm;
         font-family: var(--mono);
         font-size: 8pt;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .meta .role {
+        margin: 0;
+        font: inherit;
+        font-weight: 500;
+        letter-spacing: inherit;
+        color: var(--copper);
+        text-transform: lowercase;
+      }
+
+      .meta .sep {
+        color: rgba(22, 20, 16, 0.28);
       }
 
       .contacts {
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        gap: 1.6mm;
+        gap: 1.5mm;
         font-family: var(--mono);
-        font-size: 7.6pt;
+        font-size: var(--meta);
         letter-spacing: 0.02em;
         color: var(--muted);
         text-align: right;
         flex-shrink: 0;
-      }
-
-      .contacts a {
-        color: var(--copper);
-        text-decoration: none;
+        padding-top: 1mm;
       }
 
       .lede {
         margin-top: 6mm;
         max-width: 168mm;
-        font-size: 9.2pt;
+        font-size: var(--lede);
         line-height: 1.5;
         color: var(--muted);
         letter-spacing: -0.005em;
@@ -149,7 +182,7 @@
       .grid {
         display: grid;
         grid-template-columns: 1.15fr 0.85fr;
-        gap: 8mm;
+        gap: var(--gap-main);
         margin-top: 7mm;
         align-items: start;
       }
@@ -159,7 +192,7 @@
       }
 
       .block + .block {
-        margin-top: 5.5mm;
+        margin-top: var(--gap-block);
       }
 
       .block-head {
@@ -182,7 +215,7 @@
         font-family: var(--serif);
         font-optical-sizing: auto;
         font-variation-settings: "opsz" 144;
-        font-size: 12pt;
+        font-size: var(--section);
         font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.1;
@@ -209,14 +242,14 @@
         font-family: var(--serif);
         font-optical-sizing: auto;
         font-variation-settings: "opsz" 144;
-        font-size: 10pt;
+        font-size: var(--job);
         font-weight: 700;
         letter-spacing: -0.015em;
       }
 
       .when {
         font-family: var(--mono);
-        font-size: 7pt;
+        font-size: var(--label);
         letter-spacing: 0.04em;
         color: var(--copper);
         white-space: nowrap;
@@ -280,7 +313,7 @@
 
       .skill-label {
         font-family: var(--mono);
-        font-size: 7pt;
+        font-size: var(--label);
         letter-spacing: 0.06em;
         color: var(--muted);
         padding-top: 0.3mm;
@@ -320,29 +353,104 @@
         color: var(--muted);
       }
 
-      .foot {
-        position: absolute;
-        left: 14mm;
-        right: 14mm;
-        bottom: 8mm;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-family: var(--mono);
-        font-size: 6.8pt;
-        letter-spacing: 0.05em;
-        color: var(--muted);
+      /* Screen preview: fluid type / spacing, stacks on small widths */
+      @media screen {
+        body {
+          padding: clamp(12px, 3vw, 28px) 0;
+        }
+
+        .page {
+          width: min(100% - 24px, var(--page-w));
+          min-height: auto;
+          height: auto;
+          overflow: visible;
+          padding: clamp(18px, 4vw, 12mm) clamp(16px, 3.5vw, 14mm)
+            clamp(28px, 5vw, 14mm);
+          box-shadow: 0 12px 40px rgba(22, 20, 16, 0.12);
+        }
+
+        .top {
+          gap: clamp(12px, 3vw, 12mm);
+          padding-bottom: clamp(14px, 2.5vw, 7mm);
+        }
+
+        .wordmark {
+          font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.2rem);
+        }
+
+        .meta {
+          font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.8rem);
+        }
+
+        .lede {
+          max-width: 62ch;
+          font-size: clamp(0.88rem, 0.82rem + 0.3vw, 0.95rem);
+          margin-top: clamp(14px, 2.5vw, 6mm);
+        }
+
+        .grid {
+          gap: clamp(20px, 3vw, 8mm);
+          margin-top: clamp(16px, 2.8vw, 7mm);
+        }
+
+        .block + .block {
+          margin-top: clamp(16px, 2.5vw, 5.5mm);
+        }
+
+        .block-head h2 {
+          font-size: clamp(1rem, 0.9rem + 0.5vw, 1.15rem);
+        }
       }
 
-      .foot a {
-        color: var(--copper);
-        text-decoration: none;
+      @media screen and (max-width: 720px) {
+        .top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .contacts {
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .skill-row {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+
+        .job-head,
+        .edu {
+          flex-wrap: wrap;
+          gap: 4px 12px;
+        }
+
+        .when {
+          white-space: normal;
+        }
       }
 
       @media print {
+        html,
         body {
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
+          width: var(--page-w);
+          height: var(--page-h);
+          margin: 0;
+          padding: 0;
+          background: var(--paper);
+          overflow: hidden;
+        }
+
+        .page {
+          width: var(--page-w);
+          height: var(--page-h);
+          min-height: var(--page-h);
+          margin: 0;
+          box-shadow: none;
+          overflow: hidden;
         }
       }
     </style>
@@ -351,9 +459,14 @@
     <div class="page">
       <header class="top">
         <div class="identity">
-          <div class="wordmark">saba<span class="wordmark-dot">.</span>barbakadze</div>
-          <h1 class="role">web developer · interfaces that <em>click</em></h1>
-          <p class="place">Tbilisi · Georgia</p>
+          <h1 class="wordmark">
+            saba<span class="wordmark-dot">.</span>barbakadze
+          </h1>
+          <p class="meta">
+            <span class="role">web developer</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Tbilisi · Georgia</span>
+          </p>
         </div>
         <div class="contacts">
           <a href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
@@ -365,15 +478,16 @@
 
       <p class="lede">
         Since September 2024 I’ve been a frontend developer at the National
-        Statistics Office of Georgia, building bilingual EN/KA statistical
-        portals on geostat.ge — environment, demographics, disability, energy,
-        and a municipal business-statistics map. Before that I studied economics
-        and worked in manufacturing finance: a number only matters if someone can
-        follow it, compare it, and act on it. I started with HTML, CSS, and
-        JavaScript, then React — routing, state, and performance — and now ship
-        the backend too, often with Cursor as a pair. Available for full-time
-        roles and collaborations where the work is useful to real people and
-        there is room to keep growing.
+        Statistics Office of Georgia, building statistical portals on geostat.ge
+        available in both English and Georgian - environment, demographics,
+        disability, energy, and a municipal business-statistics map. Before that
+        I studied economics and worked in manufacturing finance and operations.
+        That habit stuck: a number only matters if someone can follow it,
+        compare it, and act on it. I began with HTML, CSS, and JavaScript, then
+        moved into React - routing, state, and performance - and now ship the
+        backend too, often with Cursor as a pair. Available for full-time roles
+        and collaborations where the work is useful to real people and there is
+        room to keep growing.
       </p>
 
       <div class="grid">
@@ -386,21 +500,21 @@
             <div class="job">
               <div class="job-head">
                 <strong>Frontend Developer</strong>
-                <span class="when">Sep 2024 — Present</span>
+                <span class="when">Sep 2024 - Present</span>
               </div>
               <div class="org">
                 National Statistics Office of Georgia (Geostat) · Tbilisi
               </div>
               <ul>
                 <li>
-                  Ships production bilingual EN/KA React portals on geostat.ge
-                  for public statistical data — environment, demographics,
+                  Builds production React portals on geostat.ge available in
+                  both English and Georgian - environment, demographics,
                   disability, energy, and interactive municipal GIS.
                 </li>
                 <li>
                   Turns dense official datasets into charts, maps, and filters
-                  people can actually use — with React Router, Context API,
-                  lazy loading, Recharts, amcharts, and Leaflet.
+                  people can actually use - with React Router, Context API, lazy
+                  loading, Recharts, amcharts, and Leaflet.
                 </li>
               </ul>
               <p class="job-note">
@@ -411,12 +525,12 @@
             <div class="job">
               <div class="job-head">
                 <strong>Accountant &amp; Operations</strong>
-                <span class="when">Nov 2019 — Nov 2022</span>
+                <span class="when">Nov 2019 - Nov 2022</span>
               </div>
               <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
               <ul>
                 <li>
-                  Finance and day-to-day operations in a small manufacturer —
+                  Finance and day-to-day operations in a small manufacturer -
                   accounting, financial reporting, official declarations,
                   inventory, and purchasing. Built the habit of making numbers
                   clear enough to decide from.
@@ -431,21 +545,28 @@
               <h2>selected <em>work</em></h2>
             </div>
             <div class="work-item">
-              <strong>Geostat portals</strong>
-              <p>
-                Public statistical interfaces live on geostat.ge — Environmental,
-                Demographic, Disability, Energy, and the Interactive Map for
-                municipal business statistics. Bilingual EN/KA dashboards,
-                charts, and maps for national data.
-              </p>
-            </div>
-            <div class="work-item">
               <strong>COSTI</strong>
               <p>
                 Fullstack product for makers: stock, compositions, production,
-                sales, payroll, expenses, and P&amp;L — with English and Georgian
-                interfaces. React, TypeScript, Hono, Clerk, Neon, and Drizzle on
-                Railway and Vercel.
+                sales, payroll, expenses, and P&amp;L - with English and
+                Georgian interfaces. React, TypeScript, Hono, Clerk, Neon, and
+                Drizzle on Railway and Vercel.
+                <a href="https://github.com/saba-bar95/costi"
+                  >github.com/saba-bar95/costi</a
+                >
+                ·
+                <a href="https://costi-app2.vercel.app/"
+                  >costi-app2.vercel.app</a
+                >
+              </p>
+            </div>
+            <div class="work-item">
+              <strong>Geostat portals</strong>
+              <p>
+                Public statistical interfaces live on geostat.ge -
+                Environmental, Demographic, Disability, Energy, and the
+                Interactive Map for municipal business statistics. Dashboards,
+                charts, and maps available in both English and Georgian.
               </p>
             </div>
           </section>
@@ -457,17 +578,21 @@
             </div>
             <div class="edu">
               <div>
-                <strong>Master's — Economics</strong>
-                <div class="org">Ivane Javakhishvili Tbilisi State University</div>
+                <strong>Master's - Economics</strong>
+                <div class="org">
+                  Ivane Javakhishvili Tbilisi State University
+                </div>
               </div>
-              <span class="when">2017–2019</span>
+              <span class="when">2017-2019</span>
             </div>
             <div class="edu">
               <div>
-                <strong>Bachelor's — Economics</strong>
-                <div class="org">Ivane Javakhishvili Tbilisi State University</div>
+                <strong>Bachelor's - Economics</strong>
+                <div class="org">
+                  Ivane Javakhishvili Tbilisi State University
+                </div>
               </div>
-              <span class="when">2013–2017</span>
+              <span class="when">2013-2017</span>
             </div>
           </section>
         </div>
@@ -507,11 +632,6 @@
           </section>
         </div>
       </div>
-
-      <footer class="foot">
-        <span>CV · Saba Barbakadze</span>
-        <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
-      </footer>
     </div>
   </body>
 </html>
