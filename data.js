@@ -1,11 +1,12 @@
 const PROJECTS = [
   {
-    name: "Costi",
+    name: "COSTI",
     link: "https://costi-app2.vercel.app/",
     image: "images/costi.png",
     thumb: "t1",
-    desc: "Multi-tenant ops for makers — stock, compositions, production, sales, payroll, expenses, and P&L. Bilingual EN/KA.",
+    desc: "Multi-tenant ops for makers — stock, compositions, production, sales, payroll, expenses, and P&L. English and Georgian UI.",
     tech: ["React", "TypeScript", "Hono", "Clerk", "Neon", "Tailwind"],
+    live: "https://costi-app2.vercel.app/",
   },
   {
     name: "Mini Message Board",
@@ -179,6 +180,7 @@ const PROJECTS = [
     hidden: true,
     desc: "Classic two-player tic-tac-toe with sign selection, turn tracking, and restart — built using the module pattern.",
     tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/saba-bar95/tic-tac-toe",
   },
   {
     name: "Calculator",
@@ -189,13 +191,14 @@ const PROJECTS = [
     hidden: true,
     desc: "Keyboard-friendly calculator with full operator support — my first real JavaScript project.",
     tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/saba-bar95/calculator",
   },
 ];
 
 const SKILL_GROUPS = [
   {
     title: "Languages",
-    items: ["JavaScript", "TypeScript", "HTML / CSS"],
+    items: ["JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
     title: "Frontend",

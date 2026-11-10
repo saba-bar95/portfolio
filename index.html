@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Example no-op comment for a demo PR; safe to close without merging. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,7 +6,7 @@
     <title>Saba Barbakadze — Web Developer</title>
     <meta
       name="description"
-      content="Web developer in Tbilisi — production statistical portals at Geostat, and fullstack apps like Costi. React, TypeScript, Node.js."
+      content="Web developer in Tbilisi — production statistical portals at Geostat, and fullstack apps like COSTI. React, TypeScript, Node.js."
     />
     <meta property="og:title" content="Saba Barbakadze — Web Developer" />
     <meta
@@ -17,16 +16,17 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sbarbakadze.dev/" />
     <link rel="canonical" href="https://sbarbakadze.dev/" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
-    <link rel="apple-touch-icon" href="favicon.svg?v=4" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5" />
+    <link rel="apple-touch-icon" href="favicon.svg?v=5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,560;0,144,700;1,144,560;1,144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=atlas85" />
     <script>
+      document.documentElement.classList.add("js");
       if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
         const s = document.createElement("script");
         s.defer = true;
@@ -49,162 +49,160 @@
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
 
-    <div class="pf">
-      <canvas id="bg-canvas"></canvas>
-      <div class="noise"></div>
-      <div class="accent-blob blob1"></div>
-      <div class="accent-blob blob2"></div>
+    <div class="page">
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="wordmark" href="/">saba<span class="wordmark-dot">.</span>barbakadze</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">about</a>
+          <a href="#work">work</a>
+          <a href="#contact">contact</a>
+        </nav>
+      </div>
+    </header>
 
-      <nav class="nav">
-        <div class="nav-inner">
-          <div class="logo">saba<span>.</span>barbakadze</div>
-          <div class="nav-links">
-            <a href="#about">about</a>
-            <a href="#work">work</a>
-            <a href="#contact">contact</a>
-          </div>
-          <button type="button" class="nav-cta" data-scroll="contact">
-            get in touch
-          </button>
-        </div>
-      </nav>
-
-      <section id="home" class="section">
-        <h1>turning raw <br />data into interfaces<br />that <em>click</em></h1>
-        <div class="hero-actions">
-          <div class="btn-primary" data-scroll="work" role="button" tabindex="0">
-            view my work
-          </div>
-        </div>
-        <div class="scroll-arrow" data-scroll="about">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path
-              d="M7 1v12M1 7l6 6 6-6"
-              stroke="#c8f53b"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          scroll
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-copy reveal">
+          <p class="mono-label hero-bit">Tbilisi · web developer</p>
+          <h1>
+            <span class="hero-line"><span class="hero-line-inner">turning raw</span></span>
+            <span class="hero-line"><span class="hero-line-inner">data into interfaces</span></span>
+            <span class="hero-line"><span class="hero-line-inner">that <em class="hero-accent">click</em></span></span>
+          </h1>
+          <p class="hero-lede hero-bit">
+            Public statistical portals at Geostat, and fullstack products like
+            COSTI — bilingual interfaces for data people can actually use.
+          </p>
+          <a class="scroll-cue hero-bit" href="#work">
+            <span class="scroll-cue-label">work</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path
+                  d="M7 2v8.5M3.2 7.2 7 11l3.8-3.8"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                />
+              </svg>
+            </span>
+          </a>
         </div>
       </section>
 
       <section id="about" class="section">
-        <div class="section-label">01 — about</div>
-        <div class="about-grid">
-          <div>
-            <h2>about <em>me</em></h2>
-            <p class="about-bio">
-              <span class="bio-hl">Web developer</span> based in Tbilisi,
-              Georgia.
-              Economics graduate with prior experience in manufacturing finance
-              and operations — accounting, financial reporting, official
-              declarations, and inventory &amp; purchasing — before moving into
-              software development.
-            </p>
-            <p class="about-bio">
-              The foundation is
-              <span class="bio-hl">JavaScript</span>,
-              <span class="bio-hl">HTML</span>, and
-              <span class="bio-hl">CSS</span>. Early learning projects —
-              calculators, games, weather apps, todos, and similar — are all
-              public in my
-              <a
-                class="bio-link"
-                href="https://github.com/saba-bar95?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub history</a
-              >.
-            </p>
-            <p class="about-bio">
-              Next came
-              <span class="bio-hl">React</span>: mostly SPAs with
-              <span class="bio-hl">React Router</span>,
-              <span class="bio-hl">Context API</span> for state, lazy loading,
-              and other performance work. Since September 2024 that stack is
-              day-to-day work as a frontend developer at the
-              <a
-                class="bio-link"
-                href="https://www.geostat.ge/ka"
-                target="_blank"
-                rel="noopener noreferrer"
-                >National Statistics Office of Georgia</a
-              >
-              — bilingual EN/KA portals with charts, maps, and dashboards live
-              on geostat.ge (environment, demographics, disability, energy,
-              interactive GIS).
-            </p>
-            <p class="about-bio">
-              Recently expanding into backend development to ship apps end to
-              end.
-              <a
-                class="bio-link"
-                href="https://cursor.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Cursor</a
-              >
-              is a core part of that workflow — used to build products from
-              scratch (architecture, features, debugging) as an AI pair
-              programmer.
-              <a
-                class="bio-link"
-                href="https://costi-app2.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Costi</a
-              >
-              is a multi-tenant product for costs, inventory, production, and
-              P&amp;L — materials through compositions, sales, payroll, and
-              expenses — shipped with Clerk, Neon Postgres, Drizzle, Hono,
-              Railway, and Vercel. Manufacturing finance experience still shapes
-              how those product problems get framed.
-            </p>
-          </div>
-          <div>
-            <div class="skills-col-label">skills &amp; tools</div>
-            <div class="skills-groups" id="skills-groups"></div>
-          </div>
+        <div class="section-head reveal">
+          <p class="plate-no">01</p>
+          <h2 id="about-heading">about <em>me.</em></h2>
         </div>
-        <button
-          type="button"
-          class="about-toggle"
-          id="about-toggle"
-          aria-label="Show skills"
-          aria-expanded="false"
-        >
-          <span class="about-toggle-label">skills &amp; tools</span>
-          <span class="about-toggle-arrow" aria-hidden="true">›</span>
-        </button>
+        <div class="about-switch reveal">
+          <div id="about-panel">
+            <div class="about-copy about-pane is-show" id="about-copy" data-panel="about">
+              <p>
+                Since September 2024 I’ve been a frontend developer at the
+                <a class="link" href="https://www.geostat.ge/ka" target="_blank" rel="noopener noreferrer">National Statistics Office of Georgia</a>,
+                building statistical portals on
+                <a class="plain-link" href="https://www.geostat.ge/ka" target="_blank" rel="noopener noreferrer">geostat.ge</a>
+                available in both English and Georgian — environment, demographics,
+                disability, energy, and a municipal business-statistics map.
+              </p>
+              <p>
+                Before web development I studied economics and worked in manufacturing
+                finance and operations. That habit stuck: a number only matters if
+                someone can follow it, compare it, and act on it.
+              </p>
+              <p>
+                I began with HTML, CSS, and JavaScript, then moved into React —
+                routing, state, and performance. The practice builds from that path
+                are further down this page. I now ship the backend too, often with
+                <a class="link" href="https://cursor.com/" target="_blank" rel="noopener noreferrer">Cursor</a>
+                as a pair for architecture and debugging.
+              </p>
+              <p>
+                <a class="link" href="https://costi-app2.vercel.app/" target="_blank" rel="noopener noreferrer">COSTI</a>
+                is my fullstack product for makers: stock, compositions, production,
+                sales, payroll, expenses, and P&amp;L, with English and Georgian
+                interfaces — React, TypeScript, Hono, Clerk, Neon, and Drizzle on
+                Railway and Vercel.
+              </p>
+            </div>
+            <div class="skills-panel about-pane" id="skills-panel" data-panel="skills" hidden>
+              <div class="skill-row">
+                <span class="skill-label">Core</span>
+                <p>HTML · CSS · JavaScript · TypeScript · React</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Styling</span>
+                <p>SCSS · Tailwind CSS · Pico CSS · styled-components</p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">React toolkit</span>
+                <p>
+                  React Router · Context API · i18next · Recharts · amcharts ·
+                  React Leaflet · GeoJSON
+                </p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Backend</span>
+                <p>
+                  Node.js · Hono · Express · REST APIs · PostgreSQL · Neon ·
+                  Drizzle ORM · Clerk · EJS
+                </p>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Ship</span>
+                <p>Vite · Webpack · Git · GitHub · Cursor · Vercel · Railway</p>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="skills-toggle"
+            id="about-switch-btn"
+            aria-expanded="false"
+            aria-controls="about-panel"
+          >
+            skills &amp; tools
+          </button>
+        </div>
       </section>
 
       <section id="work" class="section">
-        <div class="section-label">02 — work</div>
-        <p class="work-intro">Core work I built myself.</p>
+        <div class="section-head reveal">
+          <p class="plate-no">02</p>
+          <div class="work-head-row">
+            <p class="work-intro">core <em>work.</em></p>
+            <div id="work-switch-slot"></div>
+          </div>
+        </div>
         <div id="projects-root"></div>
       </section>
 
-      <section id="contact" class="section">
-        <div class="section-label">03 — contact</div>
-        <h2>let's talk<br />about the next<br /><em>build</em></h2>
-        <p class="contact-sub">
-          Available for full-time roles and collaborations that make things
-          better for people — somewhere I can give my best and keep growing
-          professionally.
+      <section id="contact" class="section contact">
+        <div class="section-head reveal">
+          <p class="plate-no">03</p>
+          <h2>
+            let’s talk<br />
+            about the next<br />
+            <em>build</em>
+          </h2>
+        </div>
+        <p class="contact-sub reveal">
+          Available for full-time roles and collaborations where the work is
+          useful to real people and there is room to keep growing.
         </p>
-        <a class="contact-email" href="mailto:s.barbakadze95@gmail.com"
-          >s.barbakadze95@gmail.com</a
-        >
+        <p class="contact-email-wrap reveal">
+          <a class="contact-email link" href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
+        </p>
+        <p class="contact-github reveal">
+          <a class="link" href="https://github.com/saba-bar95" target="_blank" rel="noopener noreferrer">github.com/saba-bar95</a>
+        </p>
       </section>
+    </main>
     </div>
 
-    <canvas id="spotlight"></canvas>
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-
-    <script defer src="data.js"></script>
-    <script defer src="main.js"></script>
+    <script defer src="data.js?v=atlas70"></script>
+    <script defer src="main.js?v=atlas72"></script>
   </body>
 </html>

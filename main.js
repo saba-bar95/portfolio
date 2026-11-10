@@ -1,400 +1,491 @@
-/* ── Render projects & skills from data.js ── */
+/* ── Render work from data.js (featured ↔ practice swap) ── */
 (function () {
   const ext = ' target="_blank" rel="noopener noreferrer"';
+  const all = typeof PROJECTS !== "undefined" ? PROJECTS : [];
+  const featured = all.filter((p) => !p.hidden && !p.learning);
+  const practice = all.filter((p) => p.learning);
+  const slug = (name) =>
+    "project-" +
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
 
-  function renderProject(p) {
-    const alt = p.imgAlt || p.name;
-    const links = [
-      p.github &&
-        `<a class="proj-github" href="${p.github}"${ext}>GitHub ↗</a>`,
-      p.live && `<a class="proj-live" href="${p.live}"${ext}>geostat.ge ↗</a>`,
-    ]
-      .filter(Boolean)
-      .join("");
+  function primaryHref(p) {
+    return p.live || p.link;
+  }
 
-    return `<div class="proj-card">
-        <a class="proj-card-link" href="${p.link}"${ext}>
-          <div class="proj-thumb ${p.thumb}">
-            <img src="${p.image}" alt="${alt}" loading="lazy" />
-          </div>
-          <div class="proj-info">
-            <div class="proj-name">${p.name}</div>
-            <div class="proj-desc">${p.desc}</div>
-          </div>
-        </a>
-        <div class="proj-stack">
-          <div class="proj-tech">${p.tech.map((t) => `<span>${t}</span>`).join("")}</div>
-          <div class="proj-links">${links}</div>
+  function projectPlate(p, eager) {
+    const id = slug(p.name);
+    const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+    const href = primaryHref(p);
+    const live = p.live
+      ? `<a class="link" href="${p.live}"${ext}>Live</a>`
+      : `<a class="link" href="${p.link}"${ext}>Live</a>`;
+    const github = p.github
+      ? `<a class="link" href="${p.github}"${ext}>GitHub</a>`
+      : "";
+    return `<article class="proj-plate project-plate" id="${id}">
+      <a href="${href}"${ext}>
+        <img src="${p.image}" alt="${p.imgAlt || p.name}" width="3200" height="1800" ${loading} decoding="async" />
+      </a>
+      <div class="proj-name">${p.name}</div>
+      <p class="proj-caption">${p.desc}</p>
+      <p class="proj-tech">${p.tech.join(" · ")}</p>
+      <div class="proj-links">
+        ${github}
+        ${live}
+      </div>
+    </article>`;
+  }
+
+  const root = document.getElementById("projects-root");
+  if (!root || !featured.length) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let html = `<div class="work-switch">
+    <div id="work-panel">
+      <div
+        class="work-pane is-show"
+        id="featured-projects"
+        data-panel="featured"
+      >
+        <div class="stats-grid">
+          ${featured.map((p, i) => projectPlate(p, i === 0)).join("")}
+        </div>
+      </div>`;
+
+  if (practice.length) {
+    html += `
+      <div
+        class="work-pane"
+        id="practice-projects"
+        data-panel="practice"
+        hidden
+      >
+        <div class="stats-grid">
+          ${practice.map((p) => projectPlate(p, false)).join("")}
         </div>
       </div>`;
   }
 
-  function renderSkills(groups) {
-    return groups
-      .map(
-        (g) => `<div class="skill-group">
-        <div class="skill-group-title">${g.title}</div>
-        <div class="skill-chips">
-          ${g.items.map((item) => `<div class="skill-chip hi">${item}</div>`).join("")}
-        </div>
-      </div>`,
-      )
-      .join("");
+  html += `</div></div>`;
+  root.innerHTML = html;
+
+  const featuredPane = document.getElementById("featured-projects");
+  const practicePane = document.getElementById("practice-projects");
+  const workIntro = document.querySelector("#work .work-intro");
+  const switchSlot = document.getElementById("work-switch-slot");
+  let btn = null;
+
+  if (practice.length && switchSlot) {
+    switchSlot.innerHTML = `
+      <button
+        type="button"
+        class="skills-toggle work-switch-btn"
+        id="work-switch-btn"
+        aria-expanded="false"
+        aria-controls="work-panel"
+      >
+        practice projects
+      </button>`;
+    btn = document.getElementById("work-switch-btn");
+  }
+  const introFeatured = "core <em>work.</em>";
+  const introPractice = "practice <em>projects.</em>";
+
+  function staggerPlates(pane) {
+    const plates = [...pane.querySelectorAll(".project-plate")];
+    plates.forEach((el, i) => {
+      el.classList.remove("is-in");
+      el.style.transitionDelay = reduce ? "0ms" : `${100 + i * 110}ms`;
+    });
+    requestAnimationFrame(() => {
+      plates.forEach((el) => el.classList.add("is-in"));
+    });
   }
 
-  const projectsRoot = document.getElementById("projects-root");
-  const skillsGroups = document.getElementById("skills-groups");
-  if (projectsRoot) {
-      projectsRoot.innerHTML = `<div class="projects-grid">${PROJECTS.filter((p) => !p.hidden).map(renderProject).join("")}</div>`;
+  function clearMotion(el) {
+    el.classList.remove(
+      "is-leave-left",
+      "is-leave-right",
+      "is-enter-left",
+      "is-enter-right",
+      "is-show",
+    );
   }
-  if (skillsGroups) skillsGroups.innerHTML = renderSkills(SKILL_GROUPS);
-})();
 
-/* ── Particle background ── */
-(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = document.getElementById("bg-canvas");
-  const ctx = canvas.getContext("2d");
-  let W, H, rafId;
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+  function wait(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
   }
-  resize();
-  window.addEventListener("resize", resize);
-  const COUNT = 70,
-    LINK = 130,
-    REPEL = 90;
-  const particles = Array.from({ length: COUNT }, () => {
-    const a = Math.random() * Math.PI * 2,
-      s = 0.18 + Math.random() * 0.32;
-    return {
-      x: Math.random() * W,
-      y: Math.random() * H,
-      vx: Math.cos(a) * s,
-      vy: Math.sin(a) * s,
-      r: 0.8 + Math.random() * 1.2,
-      lime: Math.random() > 0.45,
-    };
-  });
-  let mx = -999,
-    my = -999;
-  document.addEventListener("mousemove", (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-  });
-  function frame() {
-    if (document.hidden) return;
-    ctx.clearRect(0, 0, W, H);
-    for (const p of particles) {
-      const dx = p.x - mx,
-        dy = p.y - my,
-        d2 = dx * dx + dy * dy;
-      if (d2 < REPEL * REPEL && d2 > 0) {
-        const d = Math.sqrt(d2),
-          f = ((REPEL - d) / REPEL) * 0.012;
-        p.vx += (dx / d) * f;
-        p.vy += (dy / d) * f;
-        const spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-        if (spd > 1.4) {
-          p.vx = (p.vx / spd) * 1.4;
-          p.vy = (p.vy / spd) * 1.4;
-        }
-      }
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) {
-        p.x = 0;
-        p.vx *= -1;
-      }
-      if (p.x > W) {
-        p.x = W;
-        p.vx *= -1;
-      }
-      if (p.y < 0) {
-        p.y = 0;
-        p.vy *= -1;
-      }
-      if (p.y > H) {
-        p.y = H;
-        p.vy *= -1;
-      }
-    }
-    ctx.lineWidth = 0.5;
-    for (let i = 0; i < COUNT; i++) {
-      for (let j = i + 1; j < COUNT; j++) {
-        const a = particles[i],
-          b = particles[j];
-        const d = Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
-        if (d < LINK) {
-          ctx.strokeStyle = `rgba(200,245,59,${(1 - d / LINK) * 0.16})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-    }
-    for (const p of particles) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.lime
-        ? "rgba(200,245,59,0.38)"
-        : "rgba(240,237,232,0.18)";
-      ctx.fill();
-    }
-    rafId = requestAnimationFrame(frame);
-  }
-  frame();
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      cancelAnimationFrame(rafId);
+
+  if (featuredPane) {
+    if (reduce) {
+      staggerPlates(featuredPane);
     } else {
-      frame();
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          staggerPlates(featuredPane);
+          io.disconnect();
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      );
+      io.observe(featuredPane);
     }
-  });
-})();
-
-/* ── About panel toggle ── */
-(function () {
-  const toggle = document.getElementById("about-toggle");
-  const grid = document.querySelector("#about .about-grid");
-  toggle.addEventListener("click", () => {
-    const showing = grid.classList.toggle("show-skills");
-    toggle.classList.toggle("flipped");
-    toggle.setAttribute("aria-expanded", showing);
-    toggle.setAttribute("aria-label", showing ? "Show about" : "Show skills");
-    const label = toggle.querySelector(".about-toggle-label");
-    if (label) {
-      label.textContent = showing ? "about me" : "skills & tools";
-    }
-  });
-})();
-
-/* ── Project cards fade-in ── */
-(function () {
-  const cards = document.querySelectorAll(".proj-card");
-  cards.forEach((card) => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-  });
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const card = entry.target;
-          card.style.opacity = "1";
-          card.style.transform = "translateY(0)";
-          observer.unobserve(card);
-        }
-      });
-    },
-    { root: document.querySelector(".pf"), threshold: 0.1 },
-  );
-  cards.forEach((card) => observer.observe(card));
-})();
-
-/* ── Section scroll ── */
-(function () {
-  const pf = document.querySelector(".pf");
-  function scrollTo(id) {
-    const target = document.getElementById(id);
-    if (!target || !pf) return;
-    const top =
-      target.getBoundingClientRect().top -
-      pf.getBoundingClientRect().top +
-      pf.scrollTop;
-    pf.style.scrollSnapType = "none";
-    pf.scrollTo({ top, behavior: "smooth" });
-    const restore = () => {
-      pf.style.scrollSnapType = "";
-      pf.removeEventListener("scrollend", restore);
-    };
-    pf.addEventListener("scrollend", restore);
-    setTimeout(restore, 900);
   }
-  document.querySelectorAll(".nav-links a").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      scrollTo(a.getAttribute("href").slice(1));
+
+  if (!btn || !practicePane || !featuredPane) return;
+
+  const page = document.querySelector(".page");
+  const work = document.getElementById("work");
+  let busy = false;
+
+  function scrollWorkTop() {
+    if (!page || !work) return;
+    const headerH =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
+      ) || 72;
+    const top = Math.max(
+      0,
+      work.getBoundingClientRect().top -
+        page.getBoundingClientRect().top +
+        page.scrollTop -
+        headerH,
+    );
+    page.style.scrollSnapType = "none";
+    page.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    const restore = () => {
+      page.style.scrollSnapType = "";
+      page.removeEventListener("scrollend", restore);
+    };
+    page.addEventListener("scrollend", restore);
+    window.setTimeout(restore, 900);
+  }
+
+  async function swap(showPractice) {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+
+    const leaving = showPractice ? featuredPane : practicePane;
+    const entering = showPractice ? practicePane : featuredPane;
+    const leaveClass = showPractice ? "is-leave-right" : "is-leave-left";
+    const enterClass = showPractice ? "is-enter-left" : "is-enter-right";
+
+    scrollWorkTop();
+
+    if (!reduce) {
+      leaving.classList.remove("is-show");
+      leaving.classList.add(leaveClass);
+      await wait(220);
+    }
+
+    leaving.hidden = true;
+    clearMotion(leaving);
+    entering.hidden = false;
+    entering.classList.add(enterClass);
+
+    btn.setAttribute("aria-expanded", showPractice ? "true" : "false");
+    btn.classList.toggle("is-skills", showPractice);
+    btn.textContent = showPractice ? "core projects" : "practice projects";
+    if (workIntro) {
+      workIntro.innerHTML = showPractice ? introPractice : introFeatured;
+    }
+
+    entering.querySelectorAll(".project-plate").forEach((el) => {
+      el.classList.remove("is-in");
     });
-  });
-  document.querySelectorAll("[data-scroll]").forEach((el) => {
-    el.addEventListener("click", () => scrollTo(el.dataset.scroll));
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        scrollTo(el.dataset.scroll);
-      }
-    });
-  });
-  const sections = ["home", "about", "work", "contact"];
-  const navLinks = document.querySelectorAll(".nav-links a");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          const id = e.target.id;
-          navLinks.forEach((a) => {
-            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
-          });
-        }
-      });
-    },
-    { root: pf, threshold: 0, rootMargin: "-50% 0px -50% 0px" },
-  );
-  sections.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
+
+    if (!reduce) {
+      void entering.offsetWidth;
+      entering.classList.remove(enterClass);
+      entering.classList.add("is-show");
+      staggerPlates(entering);
+      await wait(420);
+    } else {
+      clearMotion(entering);
+      entering.classList.add("is-show");
+      staggerPlates(entering);
+    }
+
+    btn.disabled = false;
+    busy = false;
+  }
+
+  btn.addEventListener("click", () => {
+    const showPractice = btn.getAttribute("aria-expanded") !== "true";
+    swap(showPractice);
   });
 })();
 
-/* ── Scroll up from contact → top of work ── */
+/* ── Wordmark → top, no hash ── */
 (function () {
-  const contact = document.getElementById("contact");
+  const mark = document.querySelector(".wordmark");
+  const scroller = document.querySelector(".page");
+  if (!mark || !scroller) return;
+  mark.addEventListener("click", (e) => {
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scroller.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (location.hash) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
+})();
+
+/* ── Scroll up → previous section top (match downward snap + scroll-padding) ── */
+(function () {
+  const page = document.querySelector(".page");
+  const home = document.getElementById("home");
+  const about = document.getElementById("about");
   const work = document.getElementById("work");
-  const pf = document.querySelector(".pf");
-  if (!contact || !work || !pf) return;
-  let atContact = false;
-  new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => (atContact = e.isIntersecting));
-    },
-    { root: pf, threshold: 0.5 },
-  ).observe(contact);
-  pf.addEventListener(
+  const contact = document.getElementById("contact");
+  if (!page || !about || !work || !contact) return;
+
+  const visible = { home: false, about: false, work: false, contact: false };
+
+  function watch(el, key) {
+    if (!el) return;
+    new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          visible[key] = e.isIntersecting && e.intersectionRatio >= 0.45;
+        });
+      },
+      { root: page, threshold: [0.45, 0.6, 0.8] },
+    ).observe(el);
+  }
+
+  watch(home, "home");
+  watch(about, "about");
+  watch(work, "work");
+  watch(contact, "contact");
+
+  function headerH() {
+    return (
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--header-h"),
+      ) || 72
+    );
+  }
+
+  function sectionTop(el) {
+    return Math.max(
+      0,
+      el.getBoundingClientRect().top -
+        page.getBoundingClientRect().top +
+        page.scrollTop -
+        headerH(),
+    );
+  }
+
+  function scrollToSection(el) {
+    page.style.scrollSnapType = "none";
+    page.scrollTo({ top: sectionTop(el), behavior: "smooth" });
+    const restore = () => {
+      page.style.scrollSnapType = "";
+      page.removeEventListener("scrollend", restore);
+    };
+    page.addEventListener("scrollend", restore);
+    window.setTimeout(restore, 900);
+  }
+
+  function nearSectionTop(el) {
+    const top = el.getBoundingClientRect().top;
+    const h = headerH();
+    return top > -48 && top < h + 96;
+  }
+
+  page.addEventListener(
     "wheel",
     (e) => {
-      if (atContact && e.deltaY < 0) {
+      if (e.deltaY >= 0) return;
+
+      if (visible.contact) {
         e.preventDefault();
-        const top =
-          work.getBoundingClientRect().top -
-          pf.getBoundingClientRect().top +
-          pf.scrollTop;
-        pf.style.scrollSnapType = "none";
-        pf.scrollTo({ top, behavior: "smooth" });
-        setTimeout(() => {
-          pf.style.scrollSnapType = "";
-        }, 900);
+        scrollToSection(work);
+        return;
+      }
+
+      if (visible.work && nearSectionTop(work)) {
+        e.preventDefault();
+        scrollToSection(about);
+        return;
+      }
+
+      if (visible.about && nearSectionTop(about) && home) {
+        e.preventDefault();
+        scrollToSection(home);
       }
     },
     { passive: false },
   );
 })();
 
-/* ── Custom cursor + spotlight + click burst + magnetic ── */
+/* ── Page intro ── */
 (function () {
-  if (
-    !window.matchMedia("(pointer: fine)").matches ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const header = document.querySelector(".site-header");
+  const heroCopy = document.querySelector(".hero-copy");
+
+  function showAll() {
+    header && header.classList.add("is-in");
+    heroCopy && heroCopy.classList.add("is-in");
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+  }
+
+  function observeLater() {
+    const nodes = document.querySelectorAll(".reveal:not(.is-in)");
+    if (!nodes.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" },
+    );
+    nodes.forEach((el) => io.observe(el));
+  }
+
+  if (reduce) {
+    document.documentElement.classList.add("reduce-motion");
+    showAll();
     return;
-  const dot = document.getElementById("cursor-dot");
-  const ring = document.getElementById("cursor-ring");
-  const canvas = document.getElementById("spotlight");
-  const ctx = canvas.getContext("2d");
-  let mx = -999,
-    my = -999,
-    rx = -999,
-    ry = -999,
-    visible = false;
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
   }
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
-  function drawSpotlight() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!visible) return;
-    const g = ctx.createRadialGradient(mx, my, 0, mx, my, 260);
-    g.addColorStop(0, "rgba(200,245,59,0.055)");
-    g.addColorStop(0.5, "rgba(200,245,59,0.018)");
-    g.addColorStop(1, "transparent");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  document.addEventListener("mousemove", (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    if (!visible) {
-      rx = mx;
-      ry = my;
-      visible = true;
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-    }
-    dot.style.left = mx + "px";
-    dot.style.top = my + "px";
+
+  requestAnimationFrame(() => {
+    header && header.classList.add("is-in");
   });
-  document.addEventListener("mouseleave", () => {
-    visible = false;
-    dot.style.opacity = "0";
-    ring.style.opacity = "0";
-  });
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
+  window.setTimeout(() => {
+    heroCopy && heroCopy.classList.add("is-in");
+  }, 280);
+  window.setTimeout(() => {
+    observeLater();
+  }, 1100);
+})();
+
+/* ── Active nav ── */
+(function () {
+  const navLinks = document.querySelectorAll(".nav-links a");
+  const sectionIds = ["home", "about", "work", "contact"];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  let current = "";
+
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    navLinks.forEach((a) => {
+      const match = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", match);
+    });
   }
-  let tickId;
-  function tick() {
-    if (document.hidden) return;
-    rx = lerp(rx, mx, 0.11);
-    ry = lerp(ry, my, 0.11);
-    ring.style.left = rx + "px";
-    ring.style.top = ry + "px";
-    drawSpotlight();
-    tickId = requestAnimationFrame(tick);
-  }
-  tick();
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      cancelAnimationFrame(tickId);
-    } else {
-      tick();
-    }
-  });
-  const interactives = document.querySelectorAll(
-    "a, .nav-cta, .btn-primary, .btn-ghost, .scroll-arrow, .about-toggle, .proj-card, .skill-chip, .hero-badge, .contact-link, .contact-email",
+
+  const ratios = new Map();
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        ratios.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+      });
+      let bestId = "home";
+      let bestRatio = -1;
+      sectionIds.forEach((id) => {
+        const r = ratios.get(id) || 0;
+        if (r > bestRatio) {
+          bestRatio = r;
+          bestId = id;
+        }
+      });
+      // Hero / home has no nav item — clear underline
+      if (bestId === "home" || bestRatio < 0.08) {
+        setActive("");
+        return;
+      }
+      setActive(bestId);
+    },
+    {
+      threshold: [0, 0.15, 0.35, 0.55, 0.75, 1],
+      rootMargin: "-20% 0px -35% 0px",
+    },
   );
-  interactives.forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      dot.classList.add("active");
-      ring.classList.add("active");
-    });
-    el.addEventListener("mouseleave", () => {
-      dot.classList.remove("active");
-      ring.classList.remove("active");
-    });
-  });
-  document.addEventListener("mousedown", () => ring.classList.add("clicking"));
-  document.addEventListener("mouseup", () => ring.classList.remove("clicking"));
-  document.addEventListener("click", (e) => {
-    const burst = document.createElement("div");
-    burst.className = "click-burst";
-    burst.style.left = e.clientX + "px";
-    burst.style.top = e.clientY + "px";
-    for (let i = 0; i < 2; i++) {
-      const r = document.createElement("div");
-      r.className = "c-ring";
-      burst.appendChild(r);
+  sections.forEach((el) => io.observe(el));
+})();
+
+/* ── About / skills swap ── */
+(function () {
+  const btn = document.getElementById("about-switch-btn");
+  const about = document.getElementById("about-copy");
+  const skills = document.getElementById("skills-panel");
+  if (!btn || !about || !skills) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let busy = false;
+
+  function wait(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
+  }
+
+  function clearMotion(el) {
+    el.classList.remove(
+      "is-leave",
+      "is-leave-left",
+      "is-leave-right",
+      "is-enter",
+      "is-enter-left",
+      "is-enter-right",
+      "is-show",
+    );
+  }
+
+  async function swap(showSkills) {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+
+    const leaving = showSkills ? about : skills;
+    const entering = showSkills ? skills : about;
+    // Skills arrive L→R; About arrives R→L (reverse)
+    const leaveClass = showSkills ? "is-leave-right" : "is-leave-left";
+    const enterClass = showSkills ? "is-enter-left" : "is-enter-right";
+
+    if (!reduce) {
+      leaving.classList.remove("is-show");
+      leaving.classList.add(leaveClass);
+      await wait(220);
     }
-    for (let i = 0; i < 8; i++) {
-      const p = document.createElement("div");
-      p.className = "c-dot";
-      p.style.setProperty("--a", (i / 8) * 360 + "deg");
-      p.style.setProperty("--d", i * 0.018 + "s");
-      burst.appendChild(p);
+
+    leaving.hidden = true;
+    clearMotion(leaving);
+    entering.hidden = false;
+    entering.classList.add(enterClass);
+
+    btn.setAttribute("aria-expanded", showSkills ? "true" : "false");
+    btn.classList.toggle("is-skills", showSkills);
+    btn.textContent = showSkills ? "about me" : "skills & tools";
+
+    if (!reduce) {
+      void entering.offsetWidth;
+      entering.classList.remove(enterClass);
+      entering.classList.add("is-show");
+      await wait(360);
+    } else {
+      clearMotion(entering);
+      entering.classList.add("is-show");
     }
-    document.body.appendChild(burst);
-    setTimeout(() => burst.remove(), 800);
-  });
-  document.querySelectorAll(".btn-primary, .nav-cta").forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.28}px,${(e.clientY - (r.top + r.height / 2)) * 0.28}px)`;
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "";
-    });
+
+    btn.disabled = false;
+    busy = false;
+  }
+
+  btn.addEventListener("click", () => {
+    const showSkills = btn.getAttribute("aria-expanded") !== "true";
+    swap(showSkills);
   });
 })();

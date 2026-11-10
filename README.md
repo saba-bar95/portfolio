@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio for **Saba Barbakadze** — web developer. Production statistical portals at Geostat, plus fullstack work such as Costi.
+Personal portfolio for **Saba Barbakadze** — web developer in Tbilisi. Geostat portals and fullstack work such as COSTI.
 
 **Live site:** [sbarbakadze.dev](https://sbarbakadze.dev/)
 
@@ -21,7 +21,7 @@ The generated CV (`SabaBarbakadze.pdf`) is local only — not in this repo.
 
 ## Highlights
 
-- Core work on the public grid: Costi and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
+- Core work on the public grid: COSTI and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
 - Early Odin Project / learning apps stay in `data.js` with `hidden: true`; they are public on GitHub, not on the grid
 - Bilingual EN/KA dashboards, charts, maps, and accessible UI patterns
 - Single-page site with scroll-snap sections, about/skills toggle, and a layout that holds from phone to desktop
