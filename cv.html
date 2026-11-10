@@ -6,222 +6,339 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,560;0,144,700;1,144,560;1,144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #0a0a0a;
-        --panel: #111311;
-        --ink: #f0ede8;
-        --muted: #9aa094;
-        --lime: #c8f53b;
-        --line: #ffffff14;
-        --head: "Syne", "Segoe UI", sans-serif;
-        --label: "Outfit", "Segoe UI", sans-serif;
-        --body: "DM Sans", "Segoe UI", sans-serif;
+        --paper: #ebe4d6;
+        --ink: #161410;
+        --muted: #5c564c;
+        --copper: #9d3414;
+        --verdigris: #1f6f62;
+        --plate: #f7f3ea;
+        --rule: rgba(22, 20, 16, 0.14);
+        --serif: "Fraunces", "Times New Roman", serif;
+        --sans: "Schibsted Grotesk", system-ui, sans-serif;
+        --about: "Plus Jakarta Sans", "Schibsted Grotesk", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
       }
+
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+
       @page {
         size: A4;
         margin: 0;
       }
+
       body {
-        font-family: var(--body);
+        font-family: var(--about);
         font-size: 9pt;
-        line-height: 1.4;
+        font-weight: 400;
+        line-height: 1.45;
         color: var(--ink);
         width: 210mm;
         height: 297mm;
         overflow: hidden;
         margin: 0 auto;
-        background: var(--bg);
+        background: var(--paper);
       }
+
       .page {
-        display: grid;
-        grid-template-columns: 62mm 1fr;
+        position: relative;
         height: 297mm;
+        padding: 12mm 14mm 11mm;
         overflow: hidden;
+        background:
+          radial-gradient(ellipse 70% 45% at 8% 0%, rgba(157, 52, 20, 0.07), transparent 65%),
+          radial-gradient(ellipse 55% 40% at 100% 100%, rgba(31, 111, 98, 0.06), transparent 70%),
+          var(--paper);
       }
-      .rail {
-        background: #0e100c;
-        border-right: 1px solid var(--line);
-        padding: 14mm 8mm 12mm;
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      .rail h2 {
-        font-family: var(--label);
-        font-size: 11pt;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        text-transform: none;
-        color: var(--lime);
-        margin: 14px 0 6px;
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12mm;
+        padding-bottom: 7mm;
+        border-bottom: 1px solid var(--rule);
       }
-      .rail h2:first-child {
-        margin-top: 0;
+
+      .identity {
+        min-width: 0;
       }
-      .contact-list {
+
+      .wordmark {
+        font-family: var(--mono);
+        font-size: 11.5pt;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+      }
+
+      .wordmark-dot {
+        color: var(--copper);
+        font-weight: 700;
+      }
+
+      .role {
+        margin-top: 3mm;
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-variation-settings: "opsz" 144;
+        font-size: 16pt;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .role em {
+        font-style: italic;
+        color: var(--copper);
+      }
+
+      .place {
+        margin-top: 2mm;
+        font-family: var(--mono);
+        font-size: 8pt;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      .contacts {
         display: flex;
         flex-direction: column;
-        gap: 5px;
-        font-size: 8pt;
+        align-items: flex-end;
+        gap: 1.6mm;
+        font-family: var(--mono);
+        font-size: 7.6pt;
+        letter-spacing: 0.02em;
         color: var(--muted);
+        text-align: right;
+        flex-shrink: 0;
       }
-      .contact-list a {
-        color: var(--ink);
+
+      .contacts a {
+        color: var(--copper);
         text-decoration: none;
       }
-      .main {
-        padding: 12mm 11mm 11mm 10mm;
-      }
-      h1 {
-        font-family: var(--head);
-        font-size: 18pt;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1;
-      }
-      h1 span {
-        color: var(--lime);
-        font-family: var(--body);
-        font-style: italic;
-        font-weight: 400;
-        font-size: 16pt;
-      }
-      .role {
-        margin-top: 7px;
-        font-size: 10pt;
-        color: var(--lime);
-        letter-spacing: 0.04em;
-      }
+
       .lede {
-        margin-top: 9px;
-        color: var(--muted);
+        margin-top: 6mm;
+        max-width: 168mm;
         font-size: 9.2pt;
         line-height: 1.5;
-        max-width: 124mm;
+        color: var(--muted);
+        letter-spacing: -0.005em;
       }
-      .block {
-        margin-top: 9px;
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 8mm;
+        margin-top: 7mm;
+        align-items: start;
       }
-      .block h2 {
-        font-family: var(--label);
-        font-size: 11pt;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        text-transform: none;
-        color: var(--lime);
-        margin-bottom: 6px;
-        padding-bottom: 3px;
-        border-bottom: 1px solid #c8f53b33;
+
+      .col {
+        min-width: 0;
       }
-      .job {
-        margin-bottom: 9px;
+
+      .block + .block {
+        margin-top: 5.5mm;
       }
+
+      .block-head {
+        display: flex;
+        align-items: baseline;
+        gap: 3mm;
+        margin-bottom: 3mm;
+        padding-bottom: 1.6mm;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .plate-no {
+        font-family: var(--mono);
+        font-size: 7.2pt;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .block-head h2 {
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-variation-settings: "opsz" 144;
+        font-size: 12pt;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+
+      .block-head h2 em {
+        font-style: italic;
+        color: var(--copper);
+      }
+
+      .job + .job {
+        margin-top: 4mm;
+      }
+
       .job-head {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 10px;
+        gap: 4mm;
       }
+
       .job-head strong {
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-variation-settings: "opsz" 144;
         font-size: 10pt;
-        font-weight: 600;
+        font-weight: 700;
+        letter-spacing: -0.015em;
       }
+
       .when {
-        font-size: 7.6pt;
-        color: var(--lime);
+        font-family: var(--mono);
+        font-size: 7pt;
         letter-spacing: 0.04em;
+        color: var(--copper);
         white-space: nowrap;
       }
+
       .org {
+        margin-top: 0.6mm;
         font-size: 8pt;
         color: var(--muted);
-        margin: 1px 0 4px;
       }
-      ul {
-        margin-left: 12px;
-        color: #c5c3bc;
-      }
-      li {
-        margin-bottom: 2px;
-      }
-      .job-note {
-        margin-top: 3px;
-        font-size: 8.2pt;
-        color: #9aa094;
-        line-height: 1.45;
-      }
-      .work-item {
-        margin-bottom: 7px;
-      }
-      .work-item strong {
+
+      .job ul {
+        margin: 1.8mm 0 0 3.5mm;
         color: var(--ink);
       }
-      .work-item p {
+
+      .job li {
+        margin-bottom: 1mm;
+      }
+
+      .job-note {
+        margin-top: 1.4mm;
+        font-size: 8pt;
+        line-height: 1.45;
         color: var(--muted);
-        margin-top: 1px;
       }
-      .skills-groups {
+
+      .work-item + .work-item {
+        margin-top: 3mm;
+      }
+
+      .work-item strong {
+        display: block;
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-variation-settings: "opsz" 144;
+        font-size: 9.5pt;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .work-item p {
+        margin-top: 0.8mm;
+        font-size: 8.2pt;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .skill-row {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 8mm;
-        row-gap: 5px;
-        width: 100%;
+        grid-template-columns: 28mm 1fr;
+        gap: 2mm 3mm;
+        padding: 1.8mm 0;
+        border-bottom: 1px solid rgba(22, 20, 16, 0.08);
       }
-      .skill-group {
-        min-width: 0;
+
+      .skill-row:last-child {
+        border-bottom: 0;
       }
-      .skills-groups > .skill-group:nth-child(even) {
-        text-align: right;
-      }
-      .skills-groups > .skill-group:nth-child(even) .skill-chips {
-        justify-content: flex-end;
-      }
-      .skill-group-title {
+
+      .skill-label {
+        font-family: var(--mono);
         font-size: 7pt;
-        color: #ffffff50;
         letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 4px;
+        color: var(--muted);
+        padding-top: 0.3mm;
       }
-      .skill-chips {
-        display: flex;
-        gap: 3px;
-        flex-wrap: wrap;
+
+      .skill-row p {
+        font-size: 8pt;
+        line-height: 1.4;
+        color: var(--ink);
       }
-      .skill-chip {
-        font-size: 7.2pt;
-        color: #d8d6d0;
-        border: 0.5px solid #ffffff22;
-        padding: 2px 7px;
-        border-radius: 100px;
-        white-space: nowrap;
+
+      .edu + .edu {
+        margin-top: 2.8mm;
       }
+
       .edu {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 8px;
-        margin-bottom: 6px;
+        gap: 3mm;
       }
-      .edu-meta {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
+
+      .edu strong {
+        font-family: var(--serif);
+        font-optical-sizing: auto;
+        font-variation-settings: "opsz" 144;
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: -0.01em;
       }
-      .edu span {
-        color: var(--muted);
-        white-space: nowrap;
-        font-size: 8pt;
-      }
+
       .edu .org {
-        margin: 1px 0 0;
+        margin-top: 0.4mm;
       }
+
+      .edu .when {
+        color: var(--muted);
+      }
+
+      .foot {
+        position: absolute;
+        left: 14mm;
+        right: 14mm;
+        bottom: 8mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 6.8pt;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+
+      .foot a {
+        color: var(--copper);
+        text-decoration: none;
+      }
+
       @media print {
         body {
           -webkit-print-color-adjust: exact;
@@ -232,213 +349,169 @@
   </head>
   <body>
     <div class="page">
-      <aside class="rail">
-        <h2>Contact</h2>
-        <div class="contact-list">
-          <span>+995 551 104 483</span>
+      <header class="top">
+        <div class="identity">
+          <div class="wordmark">saba<span class="wordmark-dot">.</span>barbakadze</div>
+          <h1 class="role">web developer · interfaces that <em>click</em></h1>
+          <p class="place">Tbilisi · Georgia</p>
+        </div>
+        <div class="contacts">
           <a href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
-        </div>
-
-        <h2>GitHub</h2>
-        <div class="contact-list">
           <a href="https://github.com/saba-bar95">github.com/saba-bar95</a>
-        </div>
-
-        <h2>Portfolio</h2>
-        <div class="contact-list">
           <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
+          <span>+995 551 104 483</span>
         </div>
-      </aside>
+      </header>
 
-      <main class="main">
-        <h1>Saba<br />Barbakadze</h1>
-        <div class="role">Web Developer · Tbilisi, Georgia</div>
-        <p class="lede">
-          Frontend fundamentals — HTML, CSS, and JavaScript — built through
-          hands-on work with The Odin Project. Then React in depth: React Router,
-          Context API, and the rest of a production SPA stack, now used day to
-          day as a frontend developer at the National Statistics Office of
-          Georgia. Learning backend on two tracks: Express practiced without AI
-          (Mini Message Board and more learning projects still coming) to
-          understand it properly, and production fullstack such as Costi
-          built with Cursor. Available for work that makes things better for
-          people — somewhere I can give my best and keep growing professionally.
-        </p>
+      <p class="lede">
+        Since September 2024 I’ve been a frontend developer at the National
+        Statistics Office of Georgia, building bilingual EN/KA statistical
+        portals on geostat.ge — environment, demographics, disability, energy,
+        and a municipal business-statistics map. Before that I studied economics
+        and worked in manufacturing finance: a number only matters if someone can
+        follow it, compare it, and act on it. I started with HTML, CSS, and
+        JavaScript, then React — routing, state, and performance — and now ship
+        the backend too, often with Cursor as a pair. Available for full-time
+        roles and collaborations where the work is useful to real people and
+        there is room to keep growing.
+      </p>
 
-        <section class="block">
-          <h2>Experience</h2>
-          <div class="job">
-            <div class="job-head">
-              <strong>Frontend Developer</strong>
-              <span class="when">Sep 2024 — Present</span>
+      <div class="grid">
+        <div class="col">
+          <section class="block">
+            <div class="block-head">
+              <span class="plate-no">01</span>
+              <h2>experience</h2>
             </div>
-            <div class="org">
-              National Statistics Office of Georgia (Geostat) · Tbilisi
-            </div>
-            <ul>
-              <li>
-                Builds and ships production bilingual EN/KA React portals on
-                geostat.ge — environment, demographics, disability, energy, and
-                interactive GIS.
-              </li>
-            </ul>
-            <p class="job-note">
-              Day-to-day on those products: React Router, Context API, and lazy
-              loading; charts and maps with Recharts, amCharts, and Leaflet.
-              Shipped with Vite, Vercel, and GitHub.
-            </p>
-          </div>
-          <div class="job">
-            <div class="job-head">
-              <strong>Accountant &amp; Operations</strong>
-              <span class="when">Nov 2019 — Nov 2022</span>
-            </div>
-            <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
-            <ul>
-              <li>
-                Finance and day-to-day operations in a small manufacturer —
-                accounting, financial reporting, official declarations,
-                inventory, and purchasing.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="block">
-          <h2>Selected work</h2>
-          <div class="work-item">
-            <strong>Geostat portals</strong>
-            <p>
-              Environmental, Demographic, Disability, Interactive Map, and
-              Energy — bilingual EN/KA dashboards, charts, and maps live on
-              geostat.ge.
-            </p>
-          </div>
-          <div class="work-item">
-            <strong>Costi</strong>
-            <p>
-              Active fullstack learning — multi-tenant ops for costs, inventory,
-              production, and P&amp;L (stock, compositions, sales, payroll,
-              expenses). Neon Postgres, Clerk auth, Drizzle ORM, Hono, Railway
-              for the API, Vercel for the frontend.
-            </p>
-          </div>
-        </section>
-
-        <section class="block">
-          <h2>Skills &amp; tools</h2>
-          <div class="skills-groups">
-            <div class="skill-group">
-              <div class="skill-group-title">Languages</div>
-              <div class="skill-chips">
-                <span class="skill-chip">JavaScript</span>
-                <span class="skill-chip">TypeScript</span>
-                <span class="skill-chip">HTML / CSS</span>
+            <div class="job">
+              <div class="job-head">
+                <strong>Frontend Developer</strong>
+                <span class="when">Sep 2024 — Present</span>
               </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Frontend</div>
-              <div class="skill-chips">
-                <span class="skill-chip">React</span>
-                <span class="skill-chip">i18next</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Backend</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Node.js</span>
-                <span class="skill-chip">Express</span>
-                <span class="skill-chip">Hono</span>
-                <span class="skill-chip">EJS</span>
-                <span class="skill-chip">REST APIs</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Routing &amp; State</div>
-              <div class="skill-chips">
-                <span class="skill-chip">React Router</span>
-                <span class="skill-chip">Context API</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Styling</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Tailwind CSS</span>
-                <span class="skill-chip">Pico CSS</span>
-                <span class="skill-chip">SCSS</span>
-                <span class="skill-chip">styled-components</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Charts &amp; Maps</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Recharts</span>
-                <span class="skill-chip">amCharts</span>
-                <span class="skill-chip">React Leaflet</span>
-                <span class="skill-chip">GeoJSON</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Databases &amp; Auth</div>
-              <div class="skill-chips">
-                <span class="skill-chip">PostgreSQL</span>
-                <span class="skill-chip">Neon</span>
-                <span class="skill-chip">Clerk</span>
-                <span class="skill-chip">Drizzle ORM</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Build</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Vite</span>
-                <span class="skill-chip">Webpack</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Version Control</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Git</span>
-                <span class="skill-chip">GitHub</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Workflow</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Cursor</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title">Deploy</div>
-              <div class="skill-chips">
-                <span class="skill-chip">Vercel</span>
-                <span class="skill-chip">Railway</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="block">
-          <h2>Education</h2>
-          <div class="edu">
-            <div class="edu-meta">
-              <strong>Master's — Economics</strong>
               <div class="org">
-                Ivane Javakhishvili Tbilisi State University
+                National Statistics Office of Georgia (Geostat) · Tbilisi
               </div>
+              <ul>
+                <li>
+                  Ships production bilingual EN/KA React portals on geostat.ge
+                  for public statistical data — environment, demographics,
+                  disability, energy, and interactive municipal GIS.
+                </li>
+                <li>
+                  Turns dense official datasets into charts, maps, and filters
+                  people can actually use — with React Router, Context API,
+                  lazy loading, Recharts, amcharts, and Leaflet.
+                </li>
+              </ul>
+              <p class="job-note">
+                Delivery stack: Vite, Vercel, and GitHub. Interfaces built for
+                data people can follow, compare, and act on.
+              </p>
             </div>
-            <span>2017–2019</span>
-          </div>
-          <div class="edu">
-            <div class="edu-meta">
-              <strong>Bachelor's — Economics</strong>
-              <div class="org">
-                Ivane Javakhishvili Tbilisi State University
+            <div class="job">
+              <div class="job-head">
+                <strong>Accountant &amp; Operations</strong>
+                <span class="when">Nov 2019 — Nov 2022</span>
               </div>
+              <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
+              <ul>
+                <li>
+                  Finance and day-to-day operations in a small manufacturer —
+                  accounting, financial reporting, official declarations,
+                  inventory, and purchasing. Built the habit of making numbers
+                  clear enough to decide from.
+                </li>
+              </ul>
             </div>
-            <span>2013–2017</span>
-          </div>
-        </section>
-      </main>
+          </section>
+
+          <section class="block">
+            <div class="block-head">
+              <span class="plate-no">02</span>
+              <h2>selected <em>work</em></h2>
+            </div>
+            <div class="work-item">
+              <strong>Geostat portals</strong>
+              <p>
+                Public statistical interfaces live on geostat.ge — Environmental,
+                Demographic, Disability, Energy, and the Interactive Map for
+                municipal business statistics. Bilingual EN/KA dashboards,
+                charts, and maps for national data.
+              </p>
+            </div>
+            <div class="work-item">
+              <strong>COSTI</strong>
+              <p>
+                Fullstack product for makers: stock, compositions, production,
+                sales, payroll, expenses, and P&amp;L — with English and Georgian
+                interfaces. React, TypeScript, Hono, Clerk, Neon, and Drizzle on
+                Railway and Vercel.
+              </p>
+            </div>
+          </section>
+
+          <section class="block">
+            <div class="block-head">
+              <span class="plate-no">03</span>
+              <h2>education</h2>
+            </div>
+            <div class="edu">
+              <div>
+                <strong>Master's — Economics</strong>
+                <div class="org">Ivane Javakhishvili Tbilisi State University</div>
+              </div>
+              <span class="when">2017–2019</span>
+            </div>
+            <div class="edu">
+              <div>
+                <strong>Bachelor's — Economics</strong>
+                <div class="org">Ivane Javakhishvili Tbilisi State University</div>
+              </div>
+              <span class="when">2013–2017</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="block">
+            <div class="block-head">
+              <span class="plate-no">04</span>
+              <h2>skills &amp; <em>tools</em></h2>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Core</span>
+              <p>HTML · CSS · JavaScript · TypeScript · React</p>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Styling</span>
+              <p>SCSS · Tailwind CSS · Pico CSS · styled-components</p>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">React toolkit</span>
+              <p>
+                React Router · Context API · i18next · Recharts · amcharts ·
+                React Leaflet · GeoJSON
+              </p>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Backend</span>
+              <p>
+                Node.js · Hono · Express · REST APIs · PostgreSQL · Neon ·
+                Drizzle ORM · Clerk · EJS
+              </p>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Ship</span>
+              <p>Vite · Webpack · Git · GitHub · Cursor · Vercel · Railway</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>CV · Saba Barbakadze</span>
+        <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
+      </footer>
     </div>
   </body>
 </html>
