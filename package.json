@@ -1,21 +1,19 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "Personal portfolio for Saba Barbakadze — web developer. Production statistical portals at Geostat, plus fullstack work such as COSTI.",
-  "main": "main.js",
+  "private": true,
+  "description": "Personal portfolio for Saba Barbakadze - web developer. Production statistical portals at Geostat, plus fullstack work such as COSTI.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "cv": "node scripts/generate-cv-pdf.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/saba-bar95/portfolio.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "author": "Saba Barbakadze",
+  "license": "UNLICENSED",
   "bugs": {
     "url": "https://github.com/saba-bar95/portfolio/issues"
   },
-  "homepage": "https://github.com/saba-bar95/portfolio#readme"
+  "homepage": "https://sbarbakadze.dev/"
 }

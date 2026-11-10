@@ -1,5 +1,7 @@
 node_modules/
 package-lock.json
+.tmp/
+tmp-img/
 SabaBarbakadze-new.pdf
 SabaBarbakadze.pdf.old
 SabaBarbakadze.pdf

@@ -1,40 +1,44 @@
 # Portfolio
 
-Personal portfolio for **Saba Barbakadze** — web developer in Tbilisi. Geostat portals and fullstack work such as COSTI.
+Personal portfolio for **Saba Barbakadze** - web developer in Tbilisi. Geostat portals and fullstack work such as COSTI.
 
 **Live site:** [sbarbakadze.dev](https://sbarbakadze.dev/)
 
 ## Structure
 
 ```
-index.html                     — page markup (sections & about copy)
-data.js                        — projects and skills data
-main.js                        — rendering, scroll, animations, interactions
-styles.css                     — layout and visual styles
-images/                        — project screenshot thumbnails
-favicon.svg                    — site icon
-cv.html                        — one-page CV (source)
-scripts/generate-cv-pdf.mjs    — prints cv.html to PDF
+index.html                     - page markup (sections & about copy)
+data.js                        - project cards data
+main.js                        - rendering, scroll, animations, interactions
+styles.css                     - layout and visual styles
+images/                        - project screenshots (WebP for core work)
+favicon.svg                    - site icon
+cv.html                        - one-page CV (source)
+scripts/generate-cv-pdf.mjs    - prints cv.html to PDF
 ```
 
-The generated CV (`SabaBarbakadze.pdf`) is local only — not in this repo.
+The generated CV (`SabaBarbakadze.pdf`) is local only - not in this repo.
 
 ## Highlights
 
-- Core work on the public grid: COSTI and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
-- Early Odin Project / learning apps stay in `data.js` with `hidden: true`; they are public on GitHub, not on the grid
-- Bilingual EN/KA dashboards, charts, maps, and accessible UI patterns
-- Single-page site with scroll-snap sections, about/skills toggle, and a layout that holds from phone to desktop
+- Core work on the public grid: [COSTI](https://github.com/saba-bar95/costi) and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
+- Practice / learning apps live in `data.js` with `learning: true` and show under the work toggle; set `hidden: true` to keep a project in data without showing it at all
+- Bilingual English / Georgian dashboards, charts, maps
+- Single-page site with scroll-snap sections, about/skills toggle, and responsive type
 
 ## Tech stack
 
 - HTML, CSS, JavaScript (no framework on the portfolio itself)
-- Google Fonts (Syne, DM Sans)
+- Google Fonts (Fraunces, Schibsted Grotesk, Plus Jakarta Sans, IBM Plex Mono)
 - Vercel hosting and Analytics
 
 ## Project assets
 
-Add a new entry to `PROJECTS` in `data.js`, place its screenshot in `images/`, and reload — cards render automatically. Set `hidden: true` to keep a project in data without showing it on the grid.
+Add a new entry to `PROJECTS` in `data.js`, place its screenshot in `images/`, and reload - cards render automatically.
+
+- Featured (core work): no `learning` / no `hidden`
+- Practice toggle: `learning: true`
+- Fully omitted from the UI: `hidden: true`
 
 ## CV (PDF)
 
@@ -42,7 +46,7 @@ Source: `cv.html`. Generate a local PDF (gitignored):
 
 ```bash
 npm install puppeteer@23.11.1 --no-save
-node scripts/generate-cv-pdf.mjs
+npm run cv
 ```
 
 Output: `SabaBarbakadze.pdf` in this folder. Pass a path as the first argument to write somewhere else.
