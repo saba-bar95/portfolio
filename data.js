@@ -9,6 +9,16 @@ const PROJECTS = [
     live: "https://costi-app2.vercel.app/",
   },
   {
+    name: "Inventory Application",
+    link: "https://invetory-application-production.up.railway.app/",
+    image: "images/inventory-application.png",
+    learning: true,
+    desc: "Inventory management app with categories & items CRUD, form validation, and restricted deletion. Data stored in Neon Postgres.",
+    tech: ["Node.js", "Express", "EJS", "PostgreSQL", "Neon", "Pico CSS"],
+    github: "https://github.com/saba-bar95/invetory-application",
+    live: "https://invetory-application-production.up.railway.app/",
+  },
+  {
     name: "Mini Message Board",
     link: "https://mini-message-board-teal.vercel.app/",
     image: "images/mini-message-board.png",
