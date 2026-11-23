@@ -9,6 +9,15 @@ const PROJECTS = [
     live: "https://costi-app2.vercel.app/",
   },
   {
+    name: "Job Margin",
+    link: "https://job-margin.vercel.app/",
+    image: "images/job-margin.webp",
+    desc: "Estimate vs actual job costing for workshops and crews - quote jobs, log loaded labor, track committed vs actual costs, and watch margin before it slips.",
+    tech: ["React", "TypeScript", "Hono", "Clerk", "Neon", "Tailwind"],
+    github: "https://github.com/saba-bar95/job-margin",
+    live: "https://job-margin.vercel.app/",
+  },
+  {
     name: "Inventory Application",
     link: "https://invetory-application-production.up.railway.app/",
     image: "images/inventory-application.png",
