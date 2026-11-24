@@ -21,7 +21,7 @@ The generated CV (`SabaBarbakadze.pdf`) is local only - not in this repo.
 
 ## Highlights
 
-- Core work on the public grid: [COSTI](https://github.com/saba-bar95/costi), [Job Margin](https://github.com/saba-bar95/job-margin), and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
+- Core work on the public grid: [COSTI](https://github.com/saba-bar95/costi), [Linden](https://github.com/saba-bar95/Linden), and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
 - Practice / learning apps live in `data.js` with `learning: true` and show under the work toggle; set `hidden: true` to keep a project in data without showing it at all
 - Bilingual English / Georgian dashboards, charts, maps
 - Single-page site with scroll-snap sections, about/skills toggle, and responsive type
