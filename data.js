@@ -29,7 +29,7 @@ const PROJECTS = [
   {
     name: "Inventory Application",
     link: "https://invetory-application-production.up.railway.app/",
-    image: "images/inventory-application.png",
+    image: "images/inventory-application.webp",
     learning: true,
     desc: "Inventory management with category and item CRUD, form validation, and guarded deletes, backed by Neon Postgres.",
     tech: ["Node.js", "Express", "EJS", "PostgreSQL", "Neon", "Pico CSS"],
@@ -39,7 +39,7 @@ const PROJECTS = [
   {
     name: "Mini Message Board",
     link: "https://mini-message-board-teal.vercel.app/",
-    image: "images/mini-message-board.png",
+    image: "images/mini-message-board.webp",
     learning: true,
     desc: "Express and EJS message board — browse, open details, and post messages with modular routers, validation, and custom error handling.",
     tech: ["Node.js", "Express", "EJS", "Pico CSS"],
@@ -126,7 +126,7 @@ const PROJECTS = [
   {
     name: "Memory Card Game",
     link: "https://memory-card-alpha-bay.vercel.app",
-    image: "images/memory-card.png",
+    image: "images/memory-card.webp",
     learning: true,
     desc: "Memory game — select unique images without repeats; the score resets on a duplicate click. React and SCSS.",
     tech: ["React", "SCSS", "REST API"],
@@ -135,7 +135,7 @@ const PROJECTS = [
   {
     name: "Weather App",
     link: "https://saba-bar95.github.io/weather-app/",
-    image: "images/weather.png",
+    image: "images/weather.webp",
     learning: true,
     desc: "City weather from a public API — search, °C/°F toggle, and SCSS styling, bundled with Webpack.",
     tech: ["SCSS", "JavaScript", "REST API", "Webpack"],
@@ -144,7 +144,7 @@ const PROJECTS = [
   {
     name: "Todo List",
     link: "https://saba-bar95.github.io/todo-list/",
-    image: "images/todo.png",
+    image: "images/todo.webp",
     learning: true,
     desc: "Multi-project todo manager — create projects, expand todos, and edit details with localStorage persistence.",
     tech: ["CSS", "JavaScript", "localStorage", "Webpack"],
@@ -153,7 +153,7 @@ const PROJECTS = [
   {
     name: "Book Library",
     link: "https://saba-bar95.github.io/library/",
-    image: "images/library.png",
+    image: "images/library.webp",
     learning: true,
     imgAlt: "Library",
     desc: "Personal library — add books with custom fields, toggle read status, and remove entries.",
@@ -163,7 +163,7 @@ const PROJECTS = [
   {
     name: "Admin Dashboard",
     link: "https://saba-bar95.github.io/admin-dashboard/",
-    image: "images/admin-dashboard.png",
+    image: "images/admin-dashboard.webp",
     learning: true,
     desc: "Admin UI layout exercise focused on CSS Grid areas and template properties.",
     tech: ["HTML", "CSS Grid"],
@@ -172,7 +172,7 @@ const PROJECTS = [
   {
     name: "Etch A Sketch",
     link: "https://saba-bar95.github.io/etch-a-sketch/",
-    image: "images/etch-a-sketch.png",
+    image: "images/etch-a-sketch.webp",
     learning: true,
     desc: "Pixel drawing board — resize the grid, pick colors, enable rainbow mode, and clear the canvas.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -181,7 +181,7 @@ const PROJECTS = [
   {
     name: "Tic Tac Toe",
     link: "https://saba-bar95.github.io/tic-tac-toe/",
-    image: "images/tic-tac-toe.png",
+    image: "images/tic-tac-toe.webp",
     learning: true,
     desc: "Two-player tic-tac-toe with mark selection, turn tracking, and restart — structured with the module pattern.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -190,7 +190,7 @@ const PROJECTS = [
   {
     name: "Calculator",
     link: "https://saba-bar95.github.io/calculator/",
-    image: "images/calculator.png",
+    image: "images/calculator.webp",
     learning: true,
     desc: "Keyboard-friendly calculator with full operator support — an early JavaScript fundamentals project.",
     tech: ["HTML", "CSS", "JavaScript"],
