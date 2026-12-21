@@ -19,8 +19,18 @@
     const id = slug(p.name);
     const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
     const href = primaryHref(p);
-    const links = p.github
-      ? `<div class="proj-links"><a class="link" href="${p.github}"${ext}>GitHub</a></div>`
+    const techPills = p.tech.map((t) => `<span>${t}</span>`).join("");
+    const linkItems = [];
+    if (href) {
+      linkItems.push(
+        `<a class="link link-live" href="${href}"${ext}>Live ↗</a>`,
+      );
+    }
+    if (p.github) {
+      linkItems.push(`<a class="link" href="${p.github}"${ext}>GitHub</a>`);
+    }
+    const links = linkItems.length
+      ? `<div class="proj-links">${linkItems.join("")}</div>`
       : "";
     return `<article class="proj-plate project-plate" id="${id}">
       <a href="${href}"${ext}>
@@ -28,7 +38,7 @@
       </a>
       <div class="proj-name">${p.name}</div>
       <p class="proj-caption">${p.desc}</p>
-      <p class="proj-tech">${p.tech.join(" · ")}</p>
+      <div class="proj-tech">${techPills}</div>
       ${links}
     </article>`;
   }
@@ -148,7 +158,7 @@
           "--header-h",
         ),
       ) || 72;
-    const top = Math.max(
+    const targetTop = Math.max(
       0,
       work.getBoundingClientRect().top -
         page.getBoundingClientRect().top +
@@ -156,7 +166,7 @@
         headerH,
     );
     page.style.scrollSnapType = "none";
-    page.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    page.scrollTo({ top: targetTop, behavior: reduce ? "auto" : "smooth" });
     const restore = () => {
       page.style.scrollSnapType = "";
       page.removeEventListener("scrollend", restore);
@@ -238,7 +248,7 @@
   });
 })();
 
-/* ── Scroll up → previous section top (match downward snap + scroll-padding) ── */
+/* ── Symmetric section-to-section wheel scroll (up & down) ── */
 (function () {
   const page = document.querySelector(".page");
   const home = document.getElementById("home");
@@ -247,24 +257,9 @@
   const contact = document.getElementById("contact");
   if (!page || !about || !work || !contact) return;
 
-  const visible = { home: false, about: false, work: false, contact: false };
-
-  function watch(el, key) {
-    if (!el) return;
-    new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          visible[key] = e.isIntersecting && e.intersectionRatio >= 0.45;
-        });
-      },
-      { root: page, threshold: [0.45, 0.6, 0.8] },
-    ).observe(el);
-  }
-
-  watch(home, "home");
-  watch(about, "about");
-  watch(work, "work");
-  watch(contact, "contact");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let snapping = false;
+  let unlockTimer = 0;
 
   function headerH() {
     return (
@@ -287,40 +282,87 @@
   }
 
   function scrollToSection(el) {
+    snapping = true;
+    window.clearTimeout(unlockTimer);
     page.style.scrollSnapType = "none";
-    page.scrollTo({ top: sectionTop(el), behavior: "smooth" });
+    page.scrollTo({
+      top: sectionTop(el),
+      behavior: reduce.matches ? "auto" : "smooth",
+    });
     const restore = () => {
+      snapping = false;
       page.style.scrollSnapType = "";
       page.removeEventListener("scrollend", restore);
+      window.clearTimeout(unlockTimer);
     };
-    page.addEventListener("scrollend", restore);
-    window.setTimeout(restore, 900);
+    page.addEventListener("scrollend", restore, { once: true });
+    unlockTimer = window.setTimeout(restore, 700);
+  }
+
+  function isActive(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const pageRect = page.getBoundingClientRect();
+    const topEdge = pageRect.top + headerH();
+    return rect.top <= topEdge + 80 && rect.bottom > topEdge + 24;
   }
 
   function nearSectionTop(el) {
-    const top = el.getBoundingClientRect().top;
+    if (!el) return false;
+    const offsetTop =
+      el.getBoundingClientRect().top - page.getBoundingClientRect().top;
     const h = headerH();
-    return top > -48 && top < h + 96;
+    return offsetTop > -48 && offsetTop < h + 96;
+  }
+
+  function nearSectionBottom(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const pageRect = page.getBoundingClientRect();
+    return rect.bottom <= pageRect.bottom + 48;
   }
 
   page.addEventListener(
     "wheel",
     (e) => {
-      if (e.deltaY >= 0) return;
+      if (Math.abs(e.deltaY) < 4) return;
 
-      if (visible.contact) {
+      if (snapping) {
+        e.preventDefault();
+        return;
+      }
+
+      if (e.deltaY > 0) {
+        if (isActive(home) && nearSectionBottom(home)) {
+          e.preventDefault();
+          scrollToSection(about);
+          return;
+        }
+        if (isActive(about) && nearSectionBottom(about)) {
+          e.preventDefault();
+          scrollToSection(work);
+          return;
+        }
+        if (isActive(work) && nearSectionBottom(work)) {
+          e.preventDefault();
+          scrollToSection(contact);
+        }
+        return;
+      }
+
+      if (isActive(contact) && nearSectionTop(contact)) {
         e.preventDefault();
         scrollToSection(work);
         return;
       }
 
-      if (visible.work && nearSectionTop(work)) {
+      if (isActive(work) && nearSectionTop(work)) {
         e.preventDefault();
         scrollToSection(about);
         return;
       }
 
-      if (visible.about && nearSectionTop(about) && home) {
+      if (isActive(about) && nearSectionTop(about) && home) {
         e.preventDefault();
         scrollToSection(home);
       }
@@ -354,7 +396,7 @@
           io.unobserve(entry.target);
         });
       },
-      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" },
+      { root: document.querySelector(".page"), threshold: 0.01 },
     );
     nodes.forEach((el) => io.observe(el));
   }
@@ -495,5 +537,29 @@
   btn.addEventListener("click", () => {
     const showSkills = btn.getAttribute("aria-expanded") !== "true";
     swap(showSkills);
+  });
+})();
+
+/* ── Copy email button ── */
+(function () {
+  const btn = document.getElementById("copy-email-btn");
+  if (!btn) return;
+  let timer = 0;
+
+  btn.addEventListener("click", async () => {
+    const email = btn.getAttribute("data-email") || "";
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      btn.textContent = "copied ✓";
+      btn.classList.add("is-copied");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = "copy address";
+        btn.classList.remove("is-copied");
+      }, 1800);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
   });
 })();

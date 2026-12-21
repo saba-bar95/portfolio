@@ -29,10 +29,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,560;0,144,700;1,144,560;1,144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,560;0,144,700;1,144,560;1,144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=atlas89" />
+    <link rel="stylesheet" href="styles.css?v=atlas91" />
     <script>
       document.documentElement.classList.add("js");
       if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
@@ -74,7 +74,7 @@
       <main>
         <section id="home" class="hero">
           <div class="hero-copy reveal">
-            <p class="mono-label hero-bit">Tbilisi · web developer</p>
+            <p class="mono-label hero-bit">Tbilisi · frontend developer</p>
             <h1>
               <span class="hero-line"
                 ><span class="hero-line-inner">turning raw</span></span
@@ -130,7 +130,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     >National Statistics Office of Georgia</a
-                  >, shipping bilingual statistical portals on
+                  >, building bilingual (EN/KA) statistical portals and
+                  interactive GIS maps on
                   <a
                     class="plain-link"
                     href="https://www.geostat.ge/ka"
@@ -138,31 +139,23 @@
                     rel="noopener noreferrer"
                     >geostat.ge</a
                   >
-                  — environment, demographics, disability, energy, and a
-                  municipal business-statistics map.
+                  across environment, demographics, disability, energy, and
+                  municipal business data.
                 </p>
                 <p>
-                  Before software I studied economics and worked in
-                  manufacturing finance and operations. That background still
-                  shapes how I build: a figure is only useful if someone can
-                  follow it, compare it, and decide from it.
+                  Before software I earned a Master’s in Economics and spent
+                  three years in manufacturing finance and operations. That
+                  background shapes how I engineer interfaces: data is only
+                  useful when people can scan it, compare it, and act on it.
                 </p>
                 <p>
-                  I started with HTML, CSS, and JavaScript, then moved into
-                  React — routing, state, and performance. Practice projects
-                  from that path are further down this page. I now deliver
-                  backend work as well, often using
-                  <a
-                    class="link"
-                    href="https://cursor.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Cursor</a
-                  >
-                  for architecture and debugging.
+                  My work centers on React, TypeScript, routing, state
+                  architecture, and performance — turning complex datasets and
+                  workflows into responsive web applications, backed by Node.js
+                  APIs and relational Postgres schemas.
                 </p>
                 <p>
-                  Independently I build fullstack products such as
+                  Independently I build fullstack products including
                   <a
                     class="link"
                     href="https://costi-app2.vercel.app/"
@@ -170,7 +163,7 @@
                     rel="noopener noreferrer"
                     >COSTI</a
                   >
-                  (multi-tenant ops for makers) and
+                  (multi-tenant ops for makers),
                   <a
                     class="link"
                     href="https://bite-index-nine.vercel.app/"
@@ -178,8 +171,16 @@
                     rel="noopener noreferrer"
                     >BiteRate</a
                   >
-                  (city purchasing-power comparisons) — React, TypeScript,
-                  Hono, and Postgres-backed stacks on Vercel and Railway.
+                  (city purchasing-power comparisons), and
+                  <a
+                    class="link"
+                    href="https://linden2.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Linden</a
+                  >
+                  (workshop job-costing) — using React, TypeScript, Hono,
+                  Drizzle ORM, and Neon Postgres.
                 </p>
               </div>
               <div
@@ -189,31 +190,31 @@
                 hidden
               >
                 <div class="skill-row">
-                  <span class="skill-label">Core</span>
-                  <p>HTML · CSS · JavaScript · TypeScript · React</p>
+                  <span class="skill-label">Frontend Core</span>
+                  <p>HTML5 · CSS3 · JavaScript (ES6+) · TypeScript · React</p>
                 </div>
                 <div class="skill-row">
-                  <span class="skill-label">Styling</span>
-                  <p>SCSS · Tailwind CSS · Pico CSS · styled-components</p>
+                  <span class="skill-label">Data &amp; Maps</span>
+                  <p>Recharts · amCharts · React Leaflet · GeoJSON</p>
                 </div>
                 <div class="skill-row">
-                  <span class="skill-label">React toolkit</span>
+                  <span class="skill-label">UI &amp; State</span>
                   <p>
-                    React Router · Context API · i18next · Recharts · amcharts ·
-                    React Leaflet · GeoJSON
+                    React Router · Context API · i18next · Tailwind CSS · SCSS ·
+                    styled-components · Pico CSS
                   </p>
                 </div>
                 <div class="skill-row">
-                  <span class="skill-label">Backend</span>
+                  <span class="skill-label">Backend &amp; Data</span>
                   <p>
                     Node.js · Hono · Express · REST APIs · PostgreSQL · Neon ·
                     Drizzle ORM · Clerk · EJS
                   </p>
                 </div>
                 <div class="skill-row">
-                  <span class="skill-label">Ship</span>
+                  <span class="skill-label">Tooling &amp; Deploy</span>
                   <p>
-                    Vite · Webpack · Git · GitHub · Cursor · Vercel · Railway
+                    Vite · Webpack · Git · GitHub · Vercel · Railway · Cursor
                   </p>
                 </div>
               </div>
@@ -242,37 +243,85 @@
         </section>
 
         <section id="contact" class="section contact">
-          <div class="section-head reveal">
-            <p class="plate-no">03</p>
-            <h2>
-              let’s talk<br />
-              about the next<br />
-              <em>build</em>
-            </h2>
+          <div class="contact-layout">
+            <div class="contact-lead">
+              <div class="section-head reveal">
+                <p class="plate-no">03</p>
+                <h2>
+                  let’s talk<br />
+                  about the next<br />
+                  <em>build</em>
+                </h2>
+              </div>
+              <p class="contact-sub reveal">
+                Open to frontend and fullstack roles, React &amp; TypeScript
+                products, and selected collaborations — focused on clean
+                architecture, intuitive interfaces, and reliable end-to-end
+                delivery.
+              </p>
+              <div class="contact-actions reveal">
+                <a
+                  class="contact-cta"
+                  href="mailto:s.barbakadze95@gmail.com"
+                  >send an email ↗</a
+                >
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-email="s.barbakadze95@gmail.com"
+                >
+                  copy address
+                </button>
+              </div>
+            </div>
+
+            <aside class="contact-card reveal" aria-label="Contact details">
+              <div class="contact-card-head">
+                <span class="contact-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  open to roles &amp; collaborations
+                </span>
+                <span class="contact-tz">Tbilisi · UTC+4</span>
+              </div>
+
+              <div class="contact-spec">
+                <span class="contact-label">Email</span>
+                <a
+                  class="contact-val link"
+                  href="mailto:s.barbakadze95@gmail.com"
+                  >s.barbakadze95@gmail.com</a
+                >
+              </div>
+              <div class="contact-spec">
+                <span class="contact-label">GitHub</span>
+                <a
+                  class="contact-val link link-live"
+                  href="https://github.com/saba-bar95"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/saba-bar95 ↗</a
+                >
+              </div>
+              <div class="contact-spec">
+                <span class="contact-label">Focus</span>
+                <span class="contact-val"
+                  >React · TypeScript · Node.js · PostgreSQL</span
+                >
+              </div>
+              <div class="contact-spec">
+                <span class="contact-label">Format</span>
+                <span class="contact-val"
+                  >Full-time · Remote or Tbilisi · EN / KA</span
+                >
+              </div>
+            </aside>
           </div>
-          <p class="contact-sub reveal">
-            Open to full-time roles and selected collaborations — especially
-            product work where clear interfaces meet real operational data.
-          </p>
-          <p class="contact-email-wrap reveal">
-            <a class="contact-email link" href="mailto:s.barbakadze95@gmail.com"
-              >s.barbakadze95@gmail.com</a
-            >
-          </p>
-          <p class="contact-github reveal">
-            <a
-              class="link"
-              href="https://github.com/saba-bar95"
-              target="_blank"
-              rel="noopener noreferrer"
-              >github.com/saba-bar95</a
-            >
-          </p>
         </section>
       </main>
     </div>
 
     <script defer src="data.js?v=atlas92"></script>
-    <script defer src="main.js?v=atlas88"></script>
+    <script defer src="main.js?v=atlas90"></script>
   </body>
 </html>
