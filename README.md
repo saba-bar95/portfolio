@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio for **Saba Barbakadze** — web developer in Tbilisi. Production Geostat portals and fullstack products such as COSTI, BiteRate, and Linden.
+Personal portfolio for **Saba Barbakadze** — frontend developer in Tbilisi. Production Geostat portals and fullstack products such as COSTI, BiteRate, and Linden.
 
 **Live site:** [sbarbakadze.dev](https://sbarbakadze.dev/)
 
@@ -17,19 +17,19 @@ cv.html                        - one-page CV (source)
 scripts/generate-cv-pdf.mjs    - prints cv.html to PDF
 ```
 
-The generated CV (`SabaBarbakadze.pdf`) is local only - not in this repo.
+The generated CV PDFs (`SabaBarbakadze.pdf`, `cv.pdf`) are local only - not in this repo.
 
 ## Highlights
 
 - Core work on the public grid: [COSTI](https://github.com/saba-bar95/costi), [BiteRate](https://github.com/saba-bar95/BiteRate), [Linden](https://github.com/saba-bar95/Linden), and selected Geostat portals (environment, interactive GIS, demographics, disability, energy)
 - Practice / learning apps live in `data.js` with `learning: true` and show under the work toggle; set `hidden: true` to keep a project in data without showing it at all
 - Bilingual English / Georgian dashboards, charts, maps
-- Single-page site with scroll-snap sections, about/skills toggle, and responsive type
+- Single-page site with symmetric section scrolling, about/skills toggle, project `Live ↗` / `GitHub` cards with tech pills, copy-email contact card, and responsive type
 
 ## Tech stack
 
 - HTML, CSS, JavaScript (no framework on the portfolio itself)
-- Google Fonts (Fraunces, Schibsted Grotesk, Plus Jakarta Sans, IBM Plex Mono)
+- Google Fonts (Fraunces, Plus Jakarta Sans, Space Grotesk, IBM Plex Mono)
 - Vercel hosting and Analytics
 
 ## Project assets
