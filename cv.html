@@ -3,40 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Saba Barbakadze - CV</title>
+    <title>Saba Barbakadze — CV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,560;0,144,700;1,144,560;1,144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
         --paper: #ebe4d6;
+        --plate: #f7f3ea;
+        --paper-tint: rgba(22, 20, 16, 0.03);
         --ink: #161410;
-        --muted: #5c564c;
+        --muted: #575147;
         --copper: #9d3414;
         --verdigris: #1f6f62;
         --rule: rgba(22, 20, 16, 0.14);
-        --serif: "Fraunces", "Times New Roman", serif;
-        --sans: "Schibsted Grotesk", system-ui, sans-serif;
-        --about:
-          "Plus Jakarta Sans", "Schibsted Grotesk", system-ui, sans-serif;
+        --rule-soft: rgba(22, 20, 16, 0.08);
+        --display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+        --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
         --mono: "IBM Plex Mono", ui-monospace, monospace;
 
         --page-w: 210mm;
         --page-h: 297mm;
-        --pad-x: 14mm;
-        --pad-y-top: 12mm;
-        --pad-y-bottom: 11mm;
+        --pad-x: 13.5mm;
+        --pad-y-top: 10mm;
+        --pad-y-bottom: 9.5mm;
         --gap-main: 8mm;
-        --gap-block: 5.5mm;
-        --text: 9pt;
-        --lede: 9.2pt;
-        --section: 12pt;
-        --job: 10pt;
-        --meta: 7.6pt;
-        --label: 7pt;
+        --gap-block: 4mm;
+        --fs-name: 15pt;
+        --fs-section: 11.5pt;
+        --fs-item: 9.5pt;
+        --fs-body: 8.5pt;
+        --fs-sub: 7.8pt;
+        --fs-label: 7pt;
       }
 
       * {
@@ -51,10 +52,10 @@
       }
 
       body {
-        font-family: var(--about);
-        font-size: var(--text);
+        font-family: var(--sans);
+        font-size: var(--fs-body);
         font-weight: 400;
-        line-height: 1.45;
+        line-height: 1.44;
         color: var(--ink);
         background: color-mix(in srgb, var(--ink) 8%, var(--paper));
         -webkit-print-color-adjust: exact;
@@ -101,27 +102,32 @@
         text-decoration: none;
       }
 
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
       .top {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        gap: 12mm;
-        padding-bottom: 6mm;
-        border-bottom: 1px solid var(--rule);
+        gap: 10mm;
+        padding-bottom: 4mm;
+        border-bottom: 1.5px solid var(--ink);
       }
 
       .identity {
         min-width: 0;
         display: flex;
         flex-direction: column;
-        gap: 2.2mm;
+        gap: 1.8mm;
       }
 
       .wordmark {
         font-family: var(--mono);
-        font-size: 13pt;
-        font-weight: 500;
-        letter-spacing: 0.02em;
+        font-size: var(--fs-name);
+        font-weight: 600;
+        letter-spacing: 0.015em;
         color: var(--ink);
         line-height: 1.1;
       }
@@ -137,8 +143,8 @@
         align-items: baseline;
         gap: 0 2.2mm;
         font-family: var(--mono);
-        font-size: 8pt;
-        letter-spacing: 0.05em;
+        font-size: var(--fs-sub);
+        letter-spacing: 0.04em;
         color: var(--muted);
         line-height: 1.35;
       }
@@ -146,7 +152,7 @@
       .meta .role {
         margin: 0;
         font: inherit;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: inherit;
         color: var(--copper);
         text-transform: lowercase;
@@ -160,30 +166,35 @@
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        gap: 1.5mm;
+        gap: 1.2mm;
         font-family: var(--mono);
-        font-size: var(--meta);
-        letter-spacing: 0.02em;
-        color: var(--muted);
+        font-size: var(--fs-sub);
+        letter-spacing: 0.015em;
+        color: var(--ink);
         text-align: right;
         flex-shrink: 0;
-        padding-top: 1mm;
+        padding-top: 0.5mm;
       }
 
       .lede {
-        margin-top: 6mm;
-        max-width: 168mm;
-        font-size: var(--lede);
-        line-height: 1.5;
-        color: var(--muted);
+        margin-top: 3.5mm;
+        padding-left: 3.2mm;
+        border-left: 2px solid var(--copper);
+        font-size: var(--fs-body);
+        line-height: 1.44;
+        color: var(--ink);
         letter-spacing: -0.005em;
+      }
+
+      .lede strong {
+        font-weight: 600;
       }
 
       .grid {
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.22fr 0.78fr;
         gap: var(--gap-main);
-        margin-top: 7mm;
+        margin-top: 4.5mm;
         align-items: start;
       }
 
@@ -198,37 +209,35 @@
       .block-head {
         display: flex;
         align-items: baseline;
-        gap: 3mm;
-        margin-bottom: 3mm;
-        padding-bottom: 1.6mm;
+        gap: 2.6mm;
+        margin-bottom: 2.8mm;
+        padding-bottom: 1.4mm;
         border-bottom: 1px solid var(--rule);
       }
 
       .plate-no {
         font-family: var(--mono);
-        font-size: 7.2pt;
+        font-size: var(--fs-label);
         letter-spacing: 0.08em;
         color: var(--muted);
       }
 
       .block-head h2 {
-        font-family: var(--serif);
-        font-optical-sizing: auto;
-        font-variation-settings: "opsz" 144;
-        font-size: var(--section);
+        font-family: var(--display);
+        font-size: var(--fs-section);
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
         line-height: 1.1;
         color: var(--ink);
       }
 
       .block-head h2 em {
-        font-style: italic;
+        font-style: normal;
         color: var(--copper);
       }
 
       .job + .job {
-        margin-top: 4mm;
+        margin-top: 3mm;
       }
 
       .job-head {
@@ -239,114 +248,186 @@
       }
 
       .job-head strong {
-        font-family: var(--serif);
-        font-optical-sizing: auto;
-        font-variation-settings: "opsz" 144;
-        font-size: var(--job);
+        font-family: var(--sans);
+        font-size: var(--fs-item);
         font-weight: 700;
-        letter-spacing: -0.015em;
+        letter-spacing: -0.01em;
+        color: var(--ink);
       }
 
       .when {
         font-family: var(--mono);
-        font-size: var(--label);
+        font-size: var(--fs-label);
         letter-spacing: 0.04em;
         color: var(--copper);
         white-space: nowrap;
       }
 
+      .when--active {
+        color: var(--verdigris);
+        font-weight: 600;
+      }
+
       .org {
-        margin-top: 0.6mm;
-        font-size: 8pt;
+        margin-top: 0.5mm;
+        font-size: var(--fs-sub);
+        font-weight: 500;
         color: var(--muted);
       }
 
       .job ul {
-        margin: 1.8mm 0 0 3.5mm;
+        margin: 1.6mm 0 0 3.4mm;
         color: var(--ink);
       }
 
       .job li {
-        margin-bottom: 1mm;
+        margin-bottom: 1.1mm;
       }
 
-      .job-note {
-        margin-top: 1.4mm;
-        font-size: 8pt;
-        line-height: 1.45;
-        color: var(--muted);
+      .job li:last-child {
+        margin-bottom: 0;
+      }
+
+      .work-item {
+        background: var(--plate);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        padding: 1.7mm 2.3mm;
       }
 
       .work-item + .work-item {
-        margin-top: 3mm;
+        margin-top: 1.6mm;
       }
 
-      .work-item strong {
-        display: block;
-        font-family: var(--serif);
-        font-optical-sizing: auto;
-        font-variation-settings: "opsz" 144;
-        font-size: 9.5pt;
-        font-weight: 700;
-        letter-spacing: -0.015em;
-        color: var(--ink);
-      }
-
-      .work-item p {
-        margin-top: 0.8mm;
-        font-size: 8.2pt;
-        line-height: 1.45;
-        color: var(--muted);
-      }
-
-      .skill-row {
-        display: grid;
-        grid-template-columns: 28mm 1fr;
-        gap: 2mm 3mm;
-        padding: 1.8mm 0;
-        border-bottom: 1px solid rgba(22, 20, 16, 0.08);
-      }
-
-      .skill-row:last-child {
-        border-bottom: 0;
-      }
-
-      .skill-label {
-        font-family: var(--mono);
-        font-size: var(--label);
-        letter-spacing: 0.06em;
-        color: var(--muted);
-        padding-top: 0.3mm;
-      }
-
-      .skill-row p {
-        font-size: 8pt;
-        line-height: 1.4;
-        color: var(--ink);
-      }
-
-      .edu + .edu {
-        margin-top: 2.8mm;
-      }
-
-      .edu {
+      .work-head {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 3mm;
       }
 
-      .edu strong {
-        font-family: var(--serif);
-        font-optical-sizing: auto;
-        font-variation-settings: "opsz" 144;
-        font-size: 9pt;
+      .work-item strong {
+        font-family: var(--sans);
+        font-size: var(--fs-item);
         font-weight: 700;
         letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .work-links {
+        font-family: var(--mono);
+        font-size: var(--fs-label);
+        letter-spacing: 0.02em;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .work-links a.live {
+        color: var(--verdigris);
+        font-weight: 500;
+      }
+
+      .work-item p {
+        margin-top: 0.8mm;
+        font-size: var(--fs-body);
+        line-height: 1.44;
+        color: var(--ink);
+      }
+
+      .work-stack {
+        margin-top: 1.2mm;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8mm;
+      }
+
+      .work-stack span {
+        padding: 0.2mm 1.15mm;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        font-family: var(--mono);
+        font-size: var(--fs-label);
+        line-height: 1.32;
+        letter-spacing: 0.015em;
+        color: var(--muted);
+      }
+
+      .portal-links {
+        margin-top: 1mm;
+        font-family: var(--mono);
+        font-size: var(--fs-label);
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .portal-links a {
+        color: var(--verdigris);
+        font-weight: 500;
+      }
+
+      .skill-row {
+        padding: 1.9mm 0;
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .skill-row:first-of-type {
+        padding-top: 0.4mm;
+      }
+
+      .skill-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .skill-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: var(--fs-label);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--copper);
+        margin-bottom: 0.6mm;
+      }
+
+      .skill-row p {
+        font-size: var(--fs-body);
+        line-height: 1.44;
+        color: var(--ink);
+      }
+
+      .edu + .edu {
+        margin-top: 2.8mm;
+        padding-top: 2.4mm;
+        border-top: 1px solid var(--rule-soft);
+      }
+
+      .edu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4mm;
+      }
+
+      .edu-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 2mm;
+      }
+
+      .edu strong {
+        font-family: var(--sans);
+        font-size: var(--fs-item);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
       }
 
       .edu .org {
-        margin-top: 0.4mm;
+        margin-top: 0;
+        font-size: var(--fs-sub);
+        line-height: 1.35;
       }
 
       .edu .when {
@@ -370,35 +451,21 @@
         }
 
         .top {
-          gap: clamp(12px, 3vw, 12mm);
-          padding-bottom: clamp(14px, 2.5vw, 7mm);
-        }
-
-        .wordmark {
-          font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.2rem);
-        }
-
-        .meta {
-          font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.8rem);
+          gap: clamp(12px, 3vw, 10mm);
+          padding-bottom: clamp(14px, 2.5vw, 5mm);
         }
 
         .lede {
-          max-width: 62ch;
-          font-size: clamp(0.88rem, 0.82rem + 0.3vw, 0.95rem);
-          margin-top: clamp(14px, 2.5vw, 6mm);
+          margin-top: clamp(14px, 2.2vw, 4.5mm);
         }
 
         .grid {
-          gap: clamp(20px, 3vw, 8mm);
-          margin-top: clamp(16px, 2.8vw, 7mm);
+          gap: clamp(20px, 3vw, 8.5mm);
+          margin-top: clamp(16px, 2.4vw, 5.5mm);
         }
 
         .block + .block {
-          margin-top: clamp(16px, 2.5vw, 5.5mm);
-        }
-
-        .block-head h2 {
-          font-size: clamp(1rem, 0.9rem + 0.5vw, 1.15rem);
+          margin-top: clamp(16px, 2.5vw, 5.2mm);
         }
       }
 
@@ -417,18 +484,15 @@
           grid-template-columns: 1fr;
         }
 
-        .skill-row {
-          grid-template-columns: 1fr;
-          gap: 2px;
-        }
-
         .job-head,
-        .edu {
+        .work-head,
+        .edu-head {
           flex-wrap: wrap;
-          gap: 4px 12px;
+          gap: 3px 10px;
         }
 
-        .when {
+        .when,
+        .work-links {
           white-space: normal;
         }
       }
@@ -452,6 +516,11 @@
           box-shadow: none;
           overflow: hidden;
         }
+
+        /* Keep PDF text vector-crisp and lightweight */
+        .page::before {
+          display: none;
+        }
       }
     </style>
   </head>
@@ -463,15 +532,15 @@
             saba<span class="wordmark-dot">.</span>barbakadze
           </h1>
           <p class="meta">
-            <span class="role">web developer</span>
+            <span class="role">frontend developer</span>
             <span class="sep" aria-hidden="true">·</span>
-            <span>Tbilisi · Georgia</span>
+            <span>Tbilisi, Georgia</span>
           </p>
         </div>
         <div class="contacts">
           <a href="mailto:s.barbakadze95@gmail.com">s.barbakadze95@gmail.com</a>
-          <a href="https://github.com/saba-bar95">github.com/saba-bar95</a>
           <a href="https://sbarbakadze.dev">sbarbakadze.dev</a>
+          <a href="https://github.com/saba-bar95">github.com/saba-bar95</a>
           <span>+995 551 104 483</span>
         </div>
       </header>
@@ -493,46 +562,51 @@
               <span class="plate-no">01</span>
               <h2>experience</h2>
             </div>
+
             <div class="job">
               <div class="job-head">
                 <strong>Frontend Developer</strong>
-                <span class="when">Sep 2024 - Present</span>
+                <span class="when when--active">Sep 2024 – Present</span>
               </div>
               <div class="org">
                 National Statistics Office of Georgia (Geostat) · Tbilisi
               </div>
               <ul>
                 <li>
-                  Ship production React portals on geostat.ge in English and
-                  Georgian — environment, demographics, disability, energy, and
-                  interactive municipal GIS.
+                  Architect and ship production bilingual (English &amp;
+                  Georgian) React portals on <strong>geostat.ge</strong> across
+                  environment, demographics, disability, energy, and municipal
+                  business GIS.
                 </li>
                 <li>
-                  Translate dense official datasets into charts, maps, and
-                  filters with React Router, Context API, lazy loading,
-                  Recharts, amcharts, and Leaflet.
+                  Turn dense official datasets into interactive charts,
+                  choropleth maps, and multi-filter views using React Router,
+                  Context API, Recharts, amCharts, React Leaflet, and GeoJSON.
                 </li>
                 <li>
-                  Deliver on Vite, Vercel, and GitHub with interfaces designed
-                  for comparison and decision-making.
+                  Improve initial load and maintainability through route-level
+                  lazy loading, shared component architecture, Vite builds, and
+                  GitHub/Vercel delivery workflows.
                 </li>
               </ul>
             </div>
+
             <div class="job">
               <div class="job-head">
                 <strong>Accountant &amp; Operations</strong>
-                <span class="when">Nov 2019 - Nov 2022</span>
+                <span class="when">Nov 2019 – Nov 2022</span>
               </div>
               <div class="org">Caucasus Plast LLC · Tbilisi, Georgia</div>
               <ul>
                 <li>
-                  Owned finance and day-to-day operations in a small
-                  manufacturer — accounting, reporting, declarations,
-                  inventory, and purchasing.
+                  Managed end-to-end financial accounting, tax declarations,
+                  inventory tracking, and supplier purchasing for a
+                  manufacturing business.
                 </li>
                 <li>
-                  Developed a lasting focus on making operational numbers clear
-                  enough to decide from — now applied to product UI.
+                  Built structured P&amp;L and operational reporting habits that
+                  directly inform current product work — ensuring financial and
+                  statistical UI remains decision-ready.
                 </li>
               </ul>
             </div>
@@ -543,68 +617,97 @@
               <span class="plate-no">02</span>
               <h2>selected <em>work</em></h2>
             </div>
-            <div class="work-item">
-              <strong>COSTI</strong>
-              <p>
-                Multi-tenant ops platform for makers — inventory, compositions,
-                production, sales, payroll, expenses, and P&amp;L; English and
-                Georgian UI. React, TypeScript, Hono, Clerk, Neon, Drizzle.
-                <a href="https://github.com/saba-bar95/costi"
-                  >github.com/saba-bar95/costi</a
-                >
-                ·
-                <a href="https://costi-app2.vercel.app/"
-                  >costi-app2.vercel.app</a
-                >
-              </p>
-            </div>
-            <div class="work-item">
-              <strong>BiteRate</strong>
-              <p>
-                Purchasing-power index across 200+ cities — live FX, wages,
-                weather, and signature-dish yield.
-                <a href="https://github.com/saba-bar95/BiteRate"
-                  >github.com/saba-bar95/BiteRate</a
-                >
-                ·
-                <a href="https://bite-index-nine.vercel.app/"
-                  >bite-index-nine.vercel.app</a
-                >
-              </p>
-            </div>
-            <div class="work-item">
-              <strong>Geostat portals</strong>
-              <p>
-                Public statistical interfaces on geostat.ge — Environmental,
-                Demographic, Disability, Energy, and the Interactive Map for
-                municipal business statistics. Dashboards, charts, and maps in
-                English and Georgian.
-              </p>
-            </div>
-          </section>
 
-          <section class="block">
-            <div class="block-head">
-              <span class="plate-no">03</span>
-              <h2>education</h2>
-            </div>
-            <div class="edu">
-              <div>
-                <strong>Master's - Economics</strong>
-                <div class="org">
-                  Ivane Javakhishvili Tbilisi State University
-                </div>
+            <div class="work-item">
+              <div class="work-head">
+                <strong>COSTI</strong>
+                <span class="work-links">
+                  <a class="live" href="https://costi-app2.vercel.app/"
+                    >costi-app2.vercel.app</a
+                  >
+                  ·
+                  <a href="https://github.com/saba-bar95/costi">github</a>
+                </span>
               </div>
-              <span class="when">2017-2019</span>
-            </div>
-            <div class="edu">
-              <div>
-                <strong>Bachelor's - Economics</strong>
-                <div class="org">
-                  Ivane Javakhishvili Tbilisi State University
-                </div>
+              <p>
+                Multi-tenant operations and P&amp;L platform for makers —
+                inventory, BOM compositions, production runs, sales, payroll,
+                and expense tracking with bilingual EN/KA UI.
+              </p>
+              <div class="work-stack">
+                <span>React</span><span>TypeScript</span><span>Hono</span
+                ><span>Drizzle ORM</span><span>Neon Postgres</span
+                ><span>Clerk</span><span>Tailwind</span>
               </div>
-              <span class="when">2013-2017</span>
+            </div>
+
+            <div class="work-item">
+              <div class="work-head">
+                <strong>BiteRate</strong>
+                <span class="work-links">
+                  <a class="live" href="https://bite-index-nine.vercel.app/"
+                    >bite-index-nine.vercel.app</a
+                  >
+                  ·
+                  <a href="https://github.com/saba-bar95/BiteRate">github</a>
+                </span>
+              </div>
+              <p>
+                Purchasing-power index across 200+ cities combining live FX
+                rates, local wages, weather, and signature-dish yield for travel
+                and relocation comparisons.
+              </p>
+              <div class="work-stack">
+                <span>React</span><span>TypeScript</span><span>Hono</span
+                ><span>Recharts</span><span>Tailwind</span><span>Vite</span>
+              </div>
+            </div>
+
+            <div class="work-item">
+              <div class="work-head">
+                <strong>Linden</strong>
+                <span class="work-links">
+                  <a class="live" href="https://linden2.vercel.app/"
+                    >linden2.vercel.app</a
+                  >
+                  ·
+                  <a href="https://github.com/saba-bar95/Linden">github</a>
+                </span>
+              </div>
+              <p>
+                Job-costing application for custom workshops — quotes, loaded
+                labor, change orders, and committed vs. actual cost tracking to
+                protect project margins.
+              </p>
+              <div class="work-stack">
+                <span>React</span><span>TypeScript</span><span>Hono</span
+                ><span>Clerk</span><span>Neon Postgres</span
+                ><span>Tailwind</span>
+              </div>
+            </div>
+
+            <div class="work-item">
+              <div class="work-head">
+                <strong>Geostat Public Portals</strong>
+                <span class="work-links">production · geostat.ge</span>
+              </div>
+              <p>
+                Bilingual public statistical dashboards, population pyramids,
+                and municipal GIS maps built for national data exploration.
+              </p>
+              <div class="portal-links">
+                <a href="https://environment.geostat.ge/"
+                  >environment.geostat.ge</a
+                >
+                ·
+                <a href="https://gis.geostat.ge/ge/">gis.geostat.ge</a> ·
+                <a href="https://pyramid.geostat.ge/">pyramid.geostat.ge</a> ·
+                <a href="https://disability.geostat.ge/"
+                  >disability.geostat.ge</a
+                >
+                ·
+                <a href="https://energy.geostat.ge/">energy.geostat.ge</a>
+              </div>
             </div>
           </section>
         </div>
@@ -612,34 +715,58 @@
         <div class="col">
           <section class="block">
             <div class="block-head">
-              <span class="plate-no">04</span>
+              <span class="plate-no">03</span>
               <h2>skills &amp; <em>tools</em></h2>
             </div>
+
             <div class="skill-row">
-              <span class="skill-label">Core</span>
-              <p>HTML · CSS · JavaScript · TypeScript · React</p>
+              <span class="skill-label">Frontend Core</span>
+              <p>HTML5 · CSS3 · JavaScript (ES6+) · TypeScript · React</p>
             </div>
             <div class="skill-row">
-              <span class="skill-label">Styling</span>
-              <p>SCSS · Tailwind CSS · Pico CSS · styled-components</p>
+              <span class="skill-label">Data &amp; Maps</span>
+              <p>Recharts · amCharts · React Leaflet · GeoJSON</p>
             </div>
             <div class="skill-row">
-              <span class="skill-label">React toolkit</span>
+              <span class="skill-label">UI &amp; State</span>
               <p>
-                React Router · Context API · i18next · Recharts · amcharts ·
-                React Leaflet · GeoJSON
+                React Router · Context API · i18next · Tailwind CSS · SCSS ·
+                styled-components · Pico CSS
               </p>
             </div>
             <div class="skill-row">
-              <span class="skill-label">Backend</span>
+              <span class="skill-label">Backend &amp; Data</span>
               <p>
                 Node.js · Hono · Express · REST APIs · PostgreSQL · Neon ·
                 Drizzle ORM · Clerk · EJS
               </p>
             </div>
             <div class="skill-row">
-              <span class="skill-label">Ship</span>
-              <p>Vite · Webpack · Git · GitHub · Cursor · Vercel · Railway</p>
+              <span class="skill-label">Tooling &amp; Deploy</span>
+              <p>Vite · Webpack · Git · GitHub · Vercel · Railway · Cursor</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <div class="block-head">
+              <span class="plate-no">04</span>
+              <h2>education</h2>
+            </div>
+
+            <div class="edu">
+              <div class="edu-head">
+                <strong>Master's in Economics</strong>
+                <span class="when">2017–2019</span>
+              </div>
+              <div class="org">Ivane Javakhishvili Tbilisi State University</div>
+            </div>
+
+            <div class="edu">
+              <div class="edu-head">
+                <strong>Bachelor's in Economics</strong>
+                <span class="when">2013–2017</span>
+              </div>
+              <div class="org">Ivane Javakhishvili Tbilisi State University</div>
             </div>
           </section>
         </div>
