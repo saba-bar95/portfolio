@@ -325,6 +325,7 @@
   page.addEventListener(
     "wheel",
     (e) => {
+      if (e.ctrlKey || e.metaKey) return;
       if (Math.abs(e.deltaY) < 4) return;
 
       if (snapping) {
